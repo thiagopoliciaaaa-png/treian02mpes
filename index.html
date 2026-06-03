@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tropa de Elite | Treinamento 02 | Dir. Administrativo | MPES</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0c14;--bg2:#111420;--bg3:#161a2e;--card:#1a1f35;--card2:#1f2540;
+  --gold:#f0c040;--gold2:#d4a017;--blue:#3b82f6;--blue2:#1d4ed8;
+  --green:#22c55e;--green2:#16a34a;--red:#ef4444;--red2:#b91c1c;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --border:#2a3050;--shadow:0 4px 24px rgba(0,0,0,0.5);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;font-size:16px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,12,20,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(10px);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.nav-logo{font-weight:800;font-size:1rem;color:var(--gold);letter-spacing:1px;white-space:nowrap;}
+.nav-links{display:flex;gap:0.15rem;flex-wrap:nowrap;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.72rem;padding:0.35rem 0.55rem;border-radius:6px;transition:all .2s;white-space:nowrap;font-weight:500;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(240,192,64,0.1);}
+.nav-burger{display:none;background:none;border:none;color:var(--gold);font-size:1.4rem;cursor:pointer;}
+.nav-mobile{display:none;flex-direction:column;gap:0.3rem;padding:1rem;background:var(--bg2);border-bottom:1px solid var(--border);}
+.nav-mobile a{color:var(--text2);text-decoration:none;padding:0.6rem 1rem;border-radius:8px;font-size:0.9rem;}
+.nav-mobile a:hover{color:var(--gold);background:rgba(240,192,64,0.1);}
+.nav-mobile.open{display:flex;}
+
+/* LAYOUT */
+main{max-width:1200px;margin:0 auto;padding:80px 1rem 2rem;}
+section{display:none;animation:fadeIn .4s ease;}
+section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{text-align:center;padding:3rem 1rem 2rem;background:linear-gradient(135deg,#0a0c14 0%,#111420 50%,#161a2e 100%);border-radius:16px;border:1px solid var(--border);margin-bottom:2rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at center,rgba(240,192,64,0.05) 0%,transparent 60%);pointer-events:none;}
+.hero-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:800;font-size:0.7rem;letter-spacing:2px;padding:0.3rem 1rem;border-radius:20px;margin-bottom:1rem;text-transform:uppercase;}
+.hero h1{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:900;background:linear-gradient(135deg,var(--gold),#fff,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem;}
+.hero-sub{color:var(--text2);font-size:1rem;margin-bottom:0.3rem;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin:1rem 0;}
+.hero-tag{background:var(--card2);border:1px solid var(--border);color:var(--text2);font-size:0.75rem;padding:0.25rem 0.75rem;border-radius:20px;}
+.hero-tag span{color:var(--gold);font-weight:700;}
+.hero-phrase{max-width:680px;margin:1rem auto;color:var(--text2);font-size:0.95rem;font-style:italic;border-left:3px solid var(--gold);padding-left:1rem;text-align:left;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-top:1.5rem;}
+.btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.6rem 1.4rem;border-radius:10px;font-weight:700;font-size:0.85rem;cursor:pointer;border:none;transition:all .2s;text-decoration:none;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(240,192,64,0.4);}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text2);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-blue{background:var(--blue2);color:#fff;}
+.btn-blue:hover{background:var(--blue);transform:translateY(-2px);}
+
+/* PROGRESS */
+.progress-bar{background:var(--card);border-radius:10px;height:8px;margin:1rem 0;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:10px;transition:width .5s;}
+
+/* MODULE CARDS ON DASHBOARD */
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1.5rem;}
+.mod-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;cursor:pointer;transition:all .2s;}
+.mod-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 30px rgba(240,192,64,0.15);}
+.mod-icon{font-size:1.8rem;margin-bottom:0.5rem;}
+.mod-title{font-weight:700;color:var(--gold);margin-bottom:0.3rem;font-size:0.95rem;}
+.mod-desc{color:var(--text2);font-size:0.8rem;}
+
+/* SECTION TITLES */
+.sec-title{font-size:1.5rem;font-weight:800;color:var(--gold);margin-bottom:0.3rem;display:flex;align-items:center;gap:0.5rem;}
+.sec-sub{color:var(--text2);font-size:0.9rem;margin-bottom:1.5rem;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem;}
+.card p{color:var(--text2);line-height:1.8;margin-bottom:0.75rem;}
+.card p:last-child{margin-bottom:0;}
+
+/* SPECIAL BLOCKS */
+.block-law{background:rgba(59,130,246,0.08);border:1.5px solid rgba(59,130,246,0.3);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0;}
+.block-law-title{color:var(--blue);font-weight:700;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.5rem;}
+.block-law p{color:#93c5fd;font-size:0.92rem;margin:0;}
+
+.block-doc{background:rgba(34,197,94,0.07);border:1.5px solid rgba(34,197,94,0.25);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0;}
+.block-doc-title{color:var(--green);font-weight:700;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.5rem;}
+.block-doc p{color:#86efac;font-size:0.92rem;margin:0;}
+
+.block-warn{background:rgba(239,68,68,0.08);border:1.5px solid rgba(239,68,68,0.3);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0;}
+.block-warn-title{color:var(--red);font-weight:700;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.5rem;}
+.block-warn p{color:#fca5a5;font-size:0.92rem;margin:0;}
+
+.block-tip{background:rgba(240,192,64,0.07);border:1.5px solid rgba(240,192,64,0.25);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0;}
+.block-tip-title{color:var(--gold);font-weight:700;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.5rem;}
+.block-tip p{color:#fde68a;font-size:0.92rem;margin:0;}
+
+/* HIGHLIGHT */
+.hl{color:var(--gold);font-weight:700;}
+.hl-blue{color:#60a5fa;font-weight:700;}
+.hl-green{color:var(--green);font-weight:700;}
+.hl-red{color:var(--red);font-weight:700;}
+
+/* CHECKLIST */
+.checklist{list-style:none;}
+.checklist li{display:flex;align-items:flex-start;gap:0.5rem;padding:0.4rem 0;color:var(--text2);font-size:0.9rem;border-bottom:1px solid rgba(255,255,255,0.04);}
+.checklist li::before{content:"✅";font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.85rem;}
+th{background:var(--card2);color:var(--gold);font-weight:700;padding:0.75rem;text-align:left;border-bottom:2px solid var(--border);}
+td{padding:0.65rem 0.75rem;border-bottom:1px solid var(--border);color:var(--text2);}
+tr:hover td{background:rgba(255,255,255,0.02);}
+
+/* TAGS ROW */
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.5rem 0;}
+.tag{background:var(--card2);border:1px solid var(--border);color:var(--text2);font-size:0.72rem;padding:0.2rem 0.6rem;border-radius:12px;}
+.tag-gold{border-color:rgba(240,192,64,0.4);color:var(--gold);background:rgba(240,192,64,0.07);}
+.tag-red{border-color:rgba(239,68,68,0.4);color:var(--red);background:rgba(239,68,68,0.07);}
+
+/* MIND MAP */
+.mind-map{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1rem 0;overflow-x:auto;}
+.mind-center{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:800;font-size:0.9rem;padding:0.75rem 1.5rem;border-radius:10px;display:inline-block;text-align:center;}
+.mind-row{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;align-items:flex-start;}
+.mind-branch{background:var(--card2);border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 1rem;font-size:0.8rem;color:var(--text2);position:relative;}
+.mind-branch.blue{border-color:rgba(59,130,246,0.5);color:#93c5fd;}
+.mind-branch.green{border-color:rgba(34,197,94,0.5);color:#86efac;}
+.mind-branch.red{border-color:rgba(239,68,68,0.5);color:#fca5a5;}
+.mind-branch.gold{border-color:rgba(240,192,64,0.5);color:var(--gold);}
+.mind-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;opacity:0.7;margin-bottom:0.2rem;}
+
+/* FLASHCARDS */
+.fc-container{perspective:1000px;margin:1rem auto;max-width:600px;}
+.fc-card{width:100%;min-height:220px;position:relative;transform-style:preserve-3d;transition:transform .6s;cursor:pointer;}
+.fc-card.flipped{transform:rotateY(180deg);}
+.fc-front,.fc-back{position:absolute;width:100%;min-height:220px;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;}
+.fc-front{background:linear-gradient(135deg,var(--card2),var(--card));border:2px solid var(--gold);}
+.fc-back{background:linear-gradient(135deg,#0f2010,#1a2e1a);border:2px solid var(--green);transform:rotateY(180deg);}
+.fc-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin-bottom:0.75rem;}
+.fc-question{font-size:1.05rem;font-weight:700;color:var(--text);}
+.fc-answer{font-size:0.95rem;color:#86efac;line-height:1.7;}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem;}
+.fc-counter{color:var(--text2);font-size:0.85rem;}
+.fc-hint{text-align:center;color:var(--text3);font-size:0.75rem;margin-top:0.5rem;}
+
+/* QUIZ */
+.quiz-list{display:grid;gap:0.75rem;margin-bottom:1.5rem;}
+.quiz-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;gap:1rem;align-items:flex-start;cursor:pointer;transition:all .2s;}
+.quiz-item:hover{border-color:var(--gold);}
+.quiz-num{background:var(--gold);color:#000;font-weight:800;font-size:0.8rem;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.quiz-info{flex:1;}
+.quiz-title{font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:0.25rem;}
+.quiz-meta{font-size:0.72rem;color:var(--text3);}
+.quiz-area{display:none;}
+.quiz-area.active{display:block;}
+.q-enunciado{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem;}
+.q-num{font-weight:800;color:var(--gold);font-size:0.9rem;}
+.q-assunto{font-size:0.72rem;color:var(--text3);background:var(--card2);padding:0.2rem 0.6rem;border-radius:10px;}
+.q-text{color:var(--text);line-height:1.8;font-size:0.93rem;}
+.q-items{margin:0.5rem 0;padding-left:1rem;}
+.q-items li{color:var(--text2);margin-bottom:0.3rem;font-size:0.9rem;}
+.alt-list{display:grid;gap:0.6rem;margin:1rem 0;}
+.alt{background:var(--card2);border:1.5px solid var(--border);border-radius:10px;padding:0.85rem 1rem;cursor:pointer;display:flex;align-items:flex-start;gap:0.75rem;transition:all .2s;font-size:0.88rem;color:var(--text);}
+.alt:hover{border-color:var(--blue);background:rgba(59,130,246,0.08);}
+.alt.selected{border-color:var(--blue);background:rgba(59,130,246,0.1);}
+.alt.correct{border-color:var(--green)!important;background:rgba(34,197,94,0.12)!important;color:#86efac!important;}
+.alt.wrong{border-color:var(--red)!important;background:rgba(239,68,68,0.1)!important;color:#fca5a5!important;}
+.alt-letter{font-weight:800;width:22px;flex-shrink:0;color:var(--text3);}
+.alt.correct .alt-letter{color:var(--green);}
+.alt.wrong .alt-letter{color:var(--red);}
+.q-actions{display:flex;gap:0.75rem;flex-wrap:wrap;margin:1rem 0;}
+.q-feedback{border-radius:12px;padding:1.25rem;margin:1rem 0;display:none;}
+.q-feedback.show{display:block;}
+.q-feedback.win{background:rgba(34,197,94,0.1);border:1.5px solid rgba(34,197,94,0.4);}
+.q-feedback.lose{background:rgba(239,68,68,0.08);border:1.5px solid rgba(239,68,68,0.3);}
+.feedback-title{font-weight:800;font-size:1rem;margin-bottom:0.75rem;}
+.win .feedback-title{color:var(--green);}
+.lose .feedback-title{color:var(--red);}
+.feedback-section{margin-top:0.75rem;}
+.feedback-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:0.25rem;}
+.feedback-text{font-size:0.88rem;color:var(--text2);line-height:1.75;}
+.score-card{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:2rem;text-align:center;margin:1rem 0;}
+.score-num{font-size:3rem;font-weight:900;color:var(--gold);}
+.score-label{color:var(--text2);font-size:0.9rem;}
+.filter-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;}
+.filter-btn{background:var(--card2);border:1px solid var(--border);color:var(--text2);padding:0.35rem 0.85rem;border-radius:20px;font-size:0.78rem;cursor:pointer;transition:all .2s;}
+.filter-btn:hover,.filter-btn.active{background:rgba(240,192,64,0.15);border-color:var(--gold);color:var(--gold);}
+
+/* RESUMO DE GUERRA */
+.war-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0.75rem;margin:1rem 0;}
+.war-item{background:var(--card);border-left:3px solid var(--gold);border-radius:8px;padding:0.85rem 1rem;font-size:0.88rem;color:var(--text2);line-height:1.6;}
+.war-item strong{color:var(--gold);}
+
+/* PEGADINHAS */
+.peg-card{background:var(--card);border:1px solid rgba(239,68,68,0.3);border-radius:12px;padding:1.25rem;margin-bottom:1rem;}
+.peg-title{color:var(--red);font-weight:700;font-size:0.85rem;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.4rem;}
+.peg-text{color:var(--text2);font-size:0.88rem;line-height:1.75;}
+.peg-vs{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.75rem;}
+.peg-vs-item{padding:0.75rem;border-radius:8px;font-size:0.82rem;}
+.peg-vs-item.red{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#fca5a5;}
+.peg-vs-item.green{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);color:#86efac;}
+.peg-vs-label{font-weight:700;font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem;}
+
+/* TRADUTOR FGV */
+.trad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0.75rem;margin:1rem 0;}
+.trad-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;}
+.trad-word{color:var(--gold);font-weight:800;font-size:0.95rem;margin-bottom:0.4rem;}
+.trad-meaning{color:var(--text2);font-size:0.83rem;line-height:1.6;}
+.trad-tip{color:var(--text3);font-size:0.75rem;margin-top:0.4rem;font-style:italic;}
+
+/* METODOLOGIA STEPS */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0.75rem;margin:1rem 0;}
+.step{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;gap:0.75rem;align-items:flex-start;}
+.step-num{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:800;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;}
+.step-body{}
+.step-title{font-weight:700;color:var(--text);font-size:0.88rem;margin-bottom:0.3rem;}
+.step-desc{color:var(--text2);font-size:0.8rem;line-height:1.6;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .nav-burger{display:block;}
+  .hero h1{font-size:1.5rem;}
+  .peg-vs{grid-template-columns:1fr;}
+  table{font-size:0.75rem;}
+  .fc-front,.fc-back{padding:1.25rem;}
+}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🔥 TROPA DE ELITE | T02</div>
+    <div class="nav-links">
+      <a href="#" onclick="showSection('home',this)">🏠 Início</a>
+      <a href="#" onclick="showSection('mod1',this)">📘 Módulo 1</a>
+      <a href="#" onclick="showSection('mod2',this)">📗 Módulo 2</a>
+      <a href="#" onclick="showSection('mod3',this)">📙 Módulo 3</a>
+      <a href="#" onclick="showSection('metodologia',this)">🎯 Método</a>
+      <a href="#" onclick="showSection('tradutor',this)">🔤 Tradutor</a>
+      <a href="#" onclick="showSection('pegadinhas',this)">⚠️ Pegadinhas</a>
+      <a href="#" onclick="showSection('revisao',this)">🚀 Revisão</a>
+      <a href="#" onclick="showSection('flashcards',this)">🧠 Flashcards</a>
+      <a href="#" onclick="showSection('quiz',this)">❓ Questões</a>
+    </div>
+    <button class="nav-burger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#" onclick="showSection('home',null);toggleMenu()">🏠 Início</a>
+    <a href="#" onclick="showSection('mod1',null);toggleMenu()">📘 Módulo 1 — Conceito e Faces da AP</a>
+    <a href="#" onclick="showSection('mod2',null);toggleMenu()">📗 Módulo 2 — Modelos e Reformas</a>
+    <a href="#" onclick="showSection('mod3',null);toggleMenu()">📙 Módulo 3 — Governança e Princípios</a>
+    <a href="#" onclick="showSection('metodologia',null);toggleMenu()">🎯 Método Tropa de Elite</a>
+    <a href="#" onclick="showSection('tradutor',null);toggleMenu()">🔤 Tradutor da FGV</a>
+    <a href="#" onclick="showSection('pegadinhas',null);toggleMenu()">⚠️ Pegadinhas da FGV</a>
+    <a href="#" onclick="showSection('revisao',null);toggleMenu()">🚀 Revisão de Guerra</a>
+    <a href="#" onclick="showSection('flashcards',null);toggleMenu()">🧠 Flashcards</a>
+    <a href="#" onclick="showSection('quiz',null);toggleMenu()">❓ Questões Interativas</a>
+  </div>
+</nav>
+<main>
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-badge">🔥 Tropa de Elite — Treinamento 02</div>
+    <h1>Direito Administrativo</h1>
+    <div class="hero-sub">Intensivo de Questões Tropa de Elite — MPES</div>
+    <div class="hero-meta">
+      <span class="hero-tag">Concurso: <span>MPES — Agente de Apoio</span></span>
+      <span class="hero-tag">Banca: <span>FGV</span></span>
+      <span class="hero-tag">Treinamento: <span>02</span></span>
+      <span class="hero-tag">Prof.: <span>Thiago Oliveira @proftholiveira</span></span>
+    </div>
+    <p class="hero-phrase">"Aprenda Direito Administrativo pelo caminho mais inteligente: teoria clara, doutrina dominante e questões comentadas no padrão FGV."</p>
+    <div style="margin:1rem 0;">
+      <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text3);margin-bottom:4px;"><span>Progresso do Treinamento</span><span id="progressPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn btn-gold" onclick="showSection('mod1',null)">🚀 Iniciar Estudo</button>
+      <button class="btn btn-blue" onclick="showSection('quiz',null)">❓ Ir para Questões</button>
+      <button class="btn btn-outline" onclick="showSection('revisao',null)">⚡ Revisão Rápida</button>
+      <button class="btn btn-outline" onclick="showSection('flashcards',null)">🧠 Flashcards</button>
+    </div>
+  </div>
+
+  <div class="sec-title">📋 Módulos deste Treinamento</div>
+  <div class="sec-sub">Estude a teoria completa antes de ir para as questões. Cada módulo prepara você para gabaritar a FGV.</div>
+  <div class="module-grid">
+    <div class="mod-card" onclick="showSection('mod1',null)">
+      <div class="mod-icon">🏛️</div>
+      <div class="mod-title">Módulo 1 — Conceito e Faces da AP</div>
+      <div class="mod-desc">Sentidos subjetivo/objetivo, funções administrativas, introversa/extroversa, funções típicas e atípicas</div>
+    </div>
+    <div class="mod-card" onclick="showSection('mod2',null)">
+      <div class="mod-icon">📜</div>
+      <div class="mod-title">Módulo 2 — Modelos e Reformas</div>
+      <div class="mod-desc">Patrimonialismo, Burocracia, Gerencialismo, DASP, DL 200/67, CF/88, PDRAE/1995, Publicização, Estado Oco</div>
+    </div>
+    <div class="mod-card" onclick="showSection('mod3',null)">
+      <div class="mod-icon">⚖️</div>
+      <div class="mod-title">Módulo 3 — Governança e Princípios</div>
+      <div class="mod-desc">LIMPE, Legalidade/Juridicidade, Publicidade × Impessoalidade, Accountability, Gestão Moderna de Pessoas</div>
+    </div>
+    <div class="mod-card" onclick="showSection('metodologia',null)">
+      <div class="mod-icon">🎯</div>
+      <div class="mod-title">Método Tropa de Elite</div>
+      <div class="mod-desc">Como resolver questões de Direito Administrativo passo a passo, sem travar na prova</div>
+    </div>
+    <div class="mod-card" onclick="showSection('tradutor',null)">
+      <div class="mod-icon">🔤</div>
+      <div class="mod-title">Tradutor da FGV</div>
+      <div class="mod-desc">Como decodificar a linguagem da banca e evitar as armadilhas semânticas</div>
+    </div>
+    <div class="mod-card" onclick="showSection('pegadinhas',null)">
+      <div class="mod-icon">⚠️</div>
+      <div class="mod-title">Pegadinhas da FGV</div>
+      <div class="mod-desc">Armadilhas típicas, trocas de conceitos e erros que derrubam candidatos no T02</div>
+    </div>
+    <div class="mod-card" onclick="showSection('revisao',null)">
+      <div class="mod-icon">🚀</div>
+      <div class="mod-title">Revisão de Guerra</div>
+      <div class="mod-desc">Frases-âncora para fixar todo o conteúdo antes da prova. Curto, forte, memorável.</div>
+    </div>
+    <div class="mod-card" onclick="showSection('flashcards',null)">
+      <div class="mod-icon">🧠</div>
+      <div class="mod-title">Flashcards Interativos</div>
+      <div class="mod-desc">Clique para revelar a resposta. Memorização ativa com 20 cards do T02</div>
+    </div>
+    <div class="mod-card" onclick="showSection('quiz',null)">
+      <div class="mod-icon">📝</div>
+      <div class="mod-title">11 Questões FGV Comentadas</div>
+      <div class="mod-desc">Gabarito imediato, comentário completo, análise item a item, dica anti-pegadinha</div>
+    </div>
+  </div>
+</section>
+<!-- MÓDULO 1 -->
+<section id="mod1">
+<div class="sec-title">🏛️ Módulo 1 — Conceito e Faces da Administração Pública</div>
+<div class="sec-sub">Entenda quem é o Estado e o que ele faz. Base obrigatória para gabaritar qualquer questão do T02.</div>
+
+<div class="card">
+  <div class="card-title">1️⃣ O QUE É ESSE ASSUNTO?</div>
+  <p>A expressão <span class="hl">Administração Pública</span> é usada em dois sentidos completamente diferentes — e a FGV adora explorar essa ambiguidade. Quando a doutrina fala em "Administração Pública", ela pode estar se referindo às <strong>pessoas e órgãos que executam</strong> a função estatal (o "quem") <strong>ou</strong> à <strong>própria atividade que o Estado executa</strong> (o "o quê"). Não saber essa diferença é a maior causa de erro no tema.</p>
+  <p>Imagine um restaurante: o "sentido subjetivo" seria a cozinha com os cozinheiros (quem cozinha), e o "sentido objetivo" seria a culinária em si, os pratos produzidos (o que é produzido). No Estado, funciona da mesma forma.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">2️⃣ PARA QUE SERVE?</div>
+  <p>Essa distinção serve para que você consiga <span class="hl">identificar rapidamente</span> se uma questão está perguntando sobre a <strong>estrutura/organização do Estado</strong> (Sentido Subjetivo) ou sobre as <strong>atividades/funções que o Estado desempenha</strong> (Sentido Objetivo). Saber qual sentido está sendo cobrado resolve metade da questão na prova.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">3️⃣ POR QUE CAI EM CONCURSO?</div>
+  <p>A FGV cobra esse tema em praticamente todos os concursos de Direito Administrativo porque é a <span class="hl">"estaca zero"</span> do Direito Administrativo — sem entender os sentidos da AP, o candidato erra tudo que vem depois. Além disso, o tema permite um leque infinito de variações de questão com os mesmos conceitos, apenas trocando os sinônimos.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">4️⃣ COMO A FGV COSTUMA COBRAR?</div>
+  <p><span class="hl">Padrão principal:</span> "Embaralhamento de Sinônimos". A FGV sabe que o candidato decora "Subjetivo × Objetivo", mas esquece que <strong>Formal = Subjetivo = Orgânico</strong> e <strong>Material = Objetivo = Funcional</strong>. A banca mistura esses sinônimos nas alternativas. Outro padrão: afirmar que "apenas o Executivo exerce a função administrativa" — isso é <span class="hl-red">errado</span> e é pegadinha clássica.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">5️⃣ COMO IDENTIFICAR NO ENUNCIADO?</div>
+  <div class="tags">
+    <span class="tag tag-gold">"sentido subjetivo"</span>
+    <span class="tag tag-gold">"sentido orgânico"</span>
+    <span class="tag tag-gold">"sentido formal"</span>
+    <span class="tag tag-gold">"quem executa"</span>
+    <span class="tag tag-gold">"pessoas jurídicas"</span>
+    <span class="tag tag-gold">"sentido objetivo"</span>
+    <span class="tag tag-gold">"sentido material"</span>
+    <span class="tag tag-gold">"função administrativa"</span>
+    <span class="tag tag-gold">"fomento"</span>
+    <span class="tag tag-gold">"poder de polícia"</span>
+    <span class="tag tag-gold">"serviço público"</span>
+    <span class="tag tag-gold">"intervenção"</span>
+    <span class="tag tag-gold">"extroversa"</span>
+    <span class="tag tag-gold">"introversa"</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">6️⃣ A LÓGICA JURÍDICA POR TRÁS</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0.5rem 0;">
+    <div style="background:rgba(59,130,246,0.08);border:1.5px solid rgba(59,130,246,0.3);border-radius:10px;padding:1rem;">
+      <div style="color:var(--blue);font-weight:800;font-size:1.1rem;margin-bottom:0.25rem;">SENTIDO SUBJETIVO</div>
+      <div style="color:#93c5fd;font-size:0.85rem;font-weight:600;">= Formal = Orgânico</div>
+      <div style="color:var(--text2);font-size:0.85rem;margin-top:0.5rem;"><strong>Pergunta:</strong> <em>Quem está fazendo?</em><br>• Pessoas Jurídicas (Adm. Direta e Indireta)<br>• Órgãos Públicos (Ministérios, Secretarias, MPES)<br>• Agentes Públicos (servidores)</div>
+    </div>
+    <div style="background:rgba(34,197,94,0.07);border:1.5px solid rgba(34,197,94,0.25);border-radius:10px;padding:1rem;">
+      <div style="color:var(--green);font-weight:800;font-size:1.1rem;margin-bottom:0.25rem;">SENTIDO OBJETIVO</div>
+      <div style="color:#86efac;font-size:0.85rem;font-weight:600;">= Material = Funcional</div>
+      <div style="color:var(--text2);font-size:0.85rem;margin-top:0.5rem;"><strong>Pergunta:</strong> <em>O que está sendo feito?</em><br>• Serviço Público<br>• Poder de Polícia<br>• Fomento<br>• Intervenção</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">7️⃣ AS QUATRO FUNÇÕES ADMINISTRATIVAS (Sentido Objetivo)</div>
+  <table>
+    <tr><th>Função</th><th>O que o Estado faz</th><th>Exemplo Prático</th></tr>
+    <tr><td><span class="hl">Serviço Público</span></td><td>Presta atividade essencial diretamente ou por delegação</td><td>Hospitais públicos, escolas, transporte coletivo</td></tr>
+    <tr><td><span class="hl">Poder de Polícia</span></td><td>Restringe direitos individuais em prol do coletivo</td><td>Vigilância sanitária interditando restaurante; guarda multando</td></tr>
+    <tr><td><span class="hl-green">Fomento</span></td><td>Incentiva a iniciativa privada sem fins lucrativos a atuar</td><td>Isenção fiscal, subvenção, desapropriação em favor de entidade filantrópica</td></tr>
+    <tr><td><span class="hl-blue">Intervenção</span></td><td>Atua direta ou indiretamente no domínio econômico ou na propriedade privada</td><td>Empresas estatais, desapropriação, tombamento, regulação econômica</td></tr>
+  </table>
+  <div class="block-warn">
+    <div class="block-warn-title">⚠️ ATENÇÃO — Questão 01 do T02</div>
+    <p>A FGV copiou as definições exatas de cada função nas alternativas e pediu qual era o <strong>Fomento</strong>. A resposta foi: <strong>"Desapropriações que favoreçam entidades privadas sem fins lucrativos."</strong> — Di Pietro. O candidato que não sabia que desapropriação pode ser instrumento de Fomento errou. Grave: <em>fomento ≠ benefício a empresa privada com fins lucrativos.</em></p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">8️⃣ INTROVERSA × EXTROVERSA — O Olhar do Estado</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red">
+      <div class="peg-vs-label">🔴 INTROVERSA (olhar para DENTRO)</div>
+      Relações internas do Estado: hierarquia entre órgãos, estatuto dos servidores, organização das repartições. Ex: o MPES regulamentando cargos internos.
+    </div>
+    <div class="peg-vs-item green">
+      <div class="peg-vs-label">🟢 EXTROVERSA (olhar para FORA)</div>
+      Relações externas Estado-Cidadão: poder de polícia, prestação de serviços públicos, cobrança de tributos. Ex: MP intimando um particular.
+    </div>
+  </div>
+  <div class="block-warn">
+    <div class="block-warn-title">⚠️ Armadilha da Q04</div>
+    <p>A banca usou a palavra "extroversa" e criou alternativas sobre "organismos internacionais" e "estados do exterior" para fisgar quem associou "extro" = exterior. <span class="hl-red">Errado!</span> Extroversa = relação Estado × administrado (cidadão brasileiro), <strong>não</strong> relação com outros países.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">9️⃣ FUNÇÕES TÍPICAS E ATÍPICAS — O Mito da Exclusividade</div>
+  <p>O erro mais fatal do iniciante é achar que <span class="hl-red">"só o Executivo administra"</span>. Isso é <strong>errado</strong>. Vigora no Brasil a separação <em>flexível</em> de poderes.</p>
+  <table>
+    <tr><th>Poder</th><th>Função Típica (principal)</th><th>Função Atípica (secundária)</th></tr>
+    <tr><td>🏛️ <strong>Executivo</strong></td><td>Administrar</td><td>Legislar (MP) / Julgar (PAD)</td></tr>
+    <tr><td>🏛️ <strong>Legislativo</strong></td><td>Legislar e Fiscalizar</td><td><span class="hl">Administrar</span> (licitação, concurso próprio)</td></tr>
+    <tr><td>🏛️ <strong>Judiciário</strong></td><td>Julgar</td><td><span class="hl">Administrar</span> (concurso, licitação própria)</td></tr>
+  </table>
+  <div class="block-tip">
+    <div class="block-tip-title">📌 Conclusão Tática — Q05 do T02</div>
+    <p>A Administração Pública em sentido orgânico (subjetivo) compreende órgãos dos <strong>três Poderes</strong> sempre que estiverem exercendo a função administrativa. A assertiva "I" da Q05 errou exatamente ao dizer que não inclui Legislativo e Judiciário.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧠 EXEMPLOS PRÁTICOS</div>
+  <p><span class="hl">Exemplo simples:</span> O Ministério da Saúde (órgão → sentido subjetivo) presta atendimento hospitalar (serviço público → sentido objetivo). A Vigilância Sanitária (órgão) interdita um restaurante insalubre (poder de polícia → sentido objetivo).</p>
+  <p><span class="hl">Exemplo estilo FGV:</span> "O Município de Vitória transfere a gestão de uma área ambiental de preservação para uma entidade privada sem fins lucrativos por meio de subvenção. Tal conduta caracteriza exercício da função administrativa de ___." → <strong>Fomento.</strong></p>
+</div>
+
+<div class="card">
+  <div class="card-title">🗺️ MAPA MENTAL — Sentidos da Administração Pública</div>
+  <div class="mind-map">
+    <div style="text-align:center;"><div class="mind-center">ADMINISTRAÇÃO PÚBLICA</div></div>
+    <div class="mind-row">
+      <div class="mind-branch blue"><div class="mind-label">Sentido SUBJETIVO = Formal = Orgânico</div>🔹 Pessoas Jurídicas (Adm. Direta e Indireta)<br>🔹 Órgãos Públicos<br>🔹 Agentes Públicos<br><strong>Pergunta: QUEM?</strong></div>
+      <div class="mind-branch green"><div class="mind-label">Sentido OBJETIVO = Material = Funcional</div>🔸 Serviço Público<br>🔸 Poder de Polícia<br>🔸 Fomento<br>🔸 Intervenção<br><strong>Pergunta: O QUÊ?</strong></div>
+      <div class="mind-branch gold"><div class="mind-label">Olhar do Estado</div>⬅️ INTROVERSA: relações internas<br>➡️ EXTROVERSA: relações c/ cidadão</div>
+      <div class="mind-branch red"><div class="mind-label">Separação de Poderes</div>⚡ Executivo: adm. típica<br>⚡ Legislativo: adm. atípica<br>⚡ Judiciário: adm. atípica</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">✅ CHECKLIST — Antes de resolver questões sobre este módulo</div>
+  <ul class="checklist">
+    <li>Sei diferenciar Sentido Subjetivo (quem) do Objetivo (o quê)?</li>
+    <li>Memorizei que Formal = Subjetivo = Orgânico (mesmo bloco)?</li>
+    <li>Memorizei que Material = Objetivo = Funcional (mesmo bloco)?</li>
+    <li>Sei as 4 funções: Serviço Público, Poder de Polícia, Fomento, Intervenção?</li>
+    <li>Entendo que Fomento = incentivo indireto (não presta o serviço diretamente)?</li>
+    <li>Sei que Introversa = interno e Extroversa = relação com o cidadão?</li>
+    <li>Entendo que os 3 Poderes exercem função administrativa (típica ou atípica)?</li>
+    <li>Desconfio de questões que diz "apenas o Executivo administra"?</li>
+  </ul>
+</div>
+<div style="text-align:right;margin-top:1rem;"><button class="btn btn-gold" onclick="showSection('mod2',null)">Próximo: Módulo 2 →</button></div>
+</section>
+<!-- MÓDULO 2 -->
+<section id="mod2">
+<div class="sec-title">📜 Módulo 2 — Modelos de Administração e Reformas no Brasil</div>
+<div class="sec-sub">A tríade Patrimonialismo → Burocracia → Gerencialismo é obrigatória na prova. Mais de 50% das questões do T02 caem aqui.</div>
+
+<div class="card">
+  <div class="card-title">1️⃣ O QUE É ESSE ASSUNTO?</div>
+  <p>Ao longo da história, o Brasil adotou <span class="hl">três grandes modelos de administração pública</span>. Cada modelo surgiu para corrigir os defeitos do anterior. Eles não desapareceram completamente — ainda temos resquícios dos três hoje, mas cada um tem uma época-chave e características muito específicas que a FGV cobra de forma sistemática.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">2️⃣ A TRÍADE DOS MODELOS — O Coração do T02</div>
+
+  <div style="background:rgba(239,68,68,0.08);border:1.5px solid rgba(239,68,68,0.3);border-radius:12px;padding:1.25rem;margin-bottom:1rem;">
+    <div style="color:var(--red);font-weight:800;font-size:1rem;margin-bottom:0.5rem;">🔴 MODELO PATRIMONIALISTA — "O Estado como Casa do Rei"</div>
+    <p style="color:var(--text2);font-size:0.88rem;"><strong>Época:</strong> Brasil Colônia, Império e República Velha (até 1930).<br>
+    <strong>Essência:</strong> Não havia separação entre patrimônio público e privado do governante.<br>
+    <strong>Marcas:</strong> Nepotismo (empregar parentes), clientelismo/fisiologismo (troca de favores), corrupção generalizada. Os cargos eram "prebendas" dadas a aliados do rei.<br>
+    <strong>Palavra-chave:</strong> <em>confusão entre público e privado</em>.</p>
+  </div>
+
+  <div style="background:rgba(59,130,246,0.08);border:1.5px solid rgba(59,130,246,0.3);border-radius:12px;padding:1.25rem;margin-bottom:1rem;">
+    <div style="color:var(--blue);font-weight:800;font-size:1rem;margin-bottom:0.5rem;">🔵 MODELO BUROCRÁTICO — "A Era da Lei e da Rigidez"</div>
+    <p style="color:var(--text2);font-size:0.88rem;"><strong>Época:</strong> A partir de 1930 (Governo Vargas) com criação do DASP em 1938.<br>
+    <strong>Objetivo:</strong> Combater o Patrimonialismo instituindo regras rígidas.<br>
+    <strong>Avanços:</strong> Mérito (concurso público), impessoalidade, hierarquia, especialização, profissionalização.<br>
+    <strong>Disfunções:</strong> Lentidão, engessamento, alto custo, foco nos processos (e não nos resultados), autorreferência (voltada para si mesma, não para o cidadão).<br>
+    <strong>Controle:</strong> A priori (antes do ato).<br>
+    <strong>Palavra-chave:</strong> <em>rigidez de processos, concurso público, mérito</em>.</p>
+  </div>
+
+  <div style="background:rgba(34,197,94,0.07);border:1.5px solid rgba(34,197,94,0.25);border-radius:12px;padding:1.25rem;">
+    <div style="color:var(--green);font-weight:800;font-size:1rem;margin-bottom:0.5rem;">🟢 MODELO GERENCIAL / NPM — "A Era dos Resultados"</div>
+    <p style="color:var(--text2);font-size:0.88rem;"><strong>Época:</strong> A partir de 1995 (PDRAE — Governo FHC, Ministro Bresser-Pereira).<br>
+    <strong>Objetivo:</strong> Combater as disfunções (lentidão e ineficiência) da Burocracia.<br>
+    <strong>Essência:</strong> Importar práticas da iniciativa privada: eficiência, descentralização, flexibilidade, foco no resultado, cidadão como "cliente/usuário".<br>
+    <strong>Controle:</strong> A posteriori (nos resultados).<br>
+    <strong>Nome internacional:</strong> New Public Management (NPM) — sinônimo absoluto de Gerencialismo.<br>
+    <strong>Palavra-chave:</strong> <em>eficiência, resultados, cidadão-cliente, descentralização, contrato de gestão</em>.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">3️⃣ LINHA DO TEMPO DAS REFORMAS — Memorize os marcos</div>
+  <table>
+    <tr><th>Ano</th><th>Marco</th><th>Modelo</th><th>O que aconteceu</th></tr>
+    <tr><td><span class="hl">1930</span></td><td>Governo Vargas</td><td>Burocrático</td><td>Início da implantação da Burocracia; combate ao Patrimonialismo</td></tr>
+    <tr><td><span class="hl">1938</span></td><td>Criação do DASP</td><td>Burocrático</td><td>Marco inicial: concurso público, centralização, profissionalização</td></tr>
+    <tr><td><span class="hl">1967</span></td><td>Decreto-Lei nº 200/67</td><td>Gerencial (1ª tentativa)</td><td>Descentralização; explosão da Adm. Indireta (autarquias, estatais); 1ª flexibilização</td></tr>
+    <tr><td><span class="hl-red">1988</span></td><td>Constituição Federal</td><td>Retrocesso Burocrático</td><td>Avanço democrático/social, mas engessamento da gestão (Regime Único, estabilidade rígida, licitação obrigatória)</td></tr>
+    <tr><td><span class="hl-green">1995</span></td><td>PDRAE (Bresser-Pereira)</td><td>Gerencial</td><td>Nova Gestão Pública definitiva; eficiência, OS, contratos de gestão, EC 19/98</td></tr>
+  </table>
+
+  <div class="block-warn">
+    <div class="block-warn-title">⚠️ ARMADILHA DO DASP — Q09 do T02</div>
+    <p>O DASP foi criado em <span class="hl">1938</span>, no Estado Novo, governo de <span class="hl">Getúlio Vargas</span> — <strong>NÃO</strong> no governo de Juscelino Kubitschek. A banca trocou os presidentes. Grave isso!</p>
+  </div>
+
+  <div class="block-warn">
+    <div class="block-warn-title">⚠️ ARMADILHA DO DL 200/67 — Q09 do T02</div>
+    <p>O DL 200/67 promoveu <span class="hl">descentralização</span> (inflou a Administração Indireta). A questão disse que o maior marco foi a "centralização". <strong>Errado!</strong> Foi o oposto: descentralização para a Adm. Indireta.</p>
+  </div>
+
+  <div class="block-warn">
+    <div class="block-warn-title">⚠️ A ARMADILHA DA CF/88 — A mais explorada pela FGV</div>
+    <p>A FGV sabe que o candidato tem medo de criticar a Constituição. Mas a doutrina é unânime: em termos de <em>gestão administrativa</em>, a CF/88 foi um <span class="hl-red">retrocesso burocrático</span> — engessou a máquina, criou rigidez excessiva. Em termos de <em>direitos sociais e democráticos</em>, foi um avanço. <strong>Separe as análises!</strong></p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">4️⃣ O PDRAE E A "PUBLICIZAÇÃO" — Conceito mais cobrado do T02</div>
+  <div class="block-law">
+    <div class="block-law-title">⚖️ BASE: PDRAE / 1995 + EC 19/1998</div>
+    <p>O Plano Diretor dividiu o aparelho do Estado em 4 setores. O setor dos "Serviços Não Exclusivos" (universidades, hospitais, museus, centros de pesquisa) foi o alvo da <strong>Publicização</strong>.</p>
+  </div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red">
+      <div class="peg-vs-label">❌ PRIVATIZAÇÃO (confusão clássica)</div>
+      Vender empresa estatal que atua no mercado com fins lucrativos para o setor privado. Ex: Vale do Rio Doce, Telebras. O Estado se retira totalmente.
+    </div>
+    <div class="peg-vs-item green">
+      <div class="peg-vs-label">✅ PUBLICIZAÇÃO (correto — Q11 do T02)</div>
+      Transferir a <em>execução</em> de serviços não exclusivos (sem fins lucrativos) para Organizações Sociais (OS) do Terceiro Setor. O Estado mantém financiamento e controle via <strong>Contrato de Gestão</strong>.
+    </div>
+  </div>
+  <div class="block-doc">
+    <div class="block-doc-title">📚 Doutrina — Bresser-Pereira / PDRAE</div>
+    <p>A Publicização busca dar ao serviço público a <strong>agilidade do direito privado</strong> sem perder o <strong>financiamento e controle público</strong>. O Estado financia e fiscaliza; a OS executa com flexibilidade.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">5️⃣ O "ESTADO OCO" — A Crítica ao Gerencialismo</div>
+  <p>A FGV de alto nível (como na Q06 do T02) exige que o candidato não apenas elogie o modelo gerencial, mas que conheça sua <span class="hl-red">principal crítica</span>.</p>
+  <div class="block-warn">
+    <div class="block-warn-title">⚠️ Estado Oco (Hollow State)</div>
+    <p>A NPM terceirizou tanto as funções estatais e enxugou tanto o Estado que ele perdeu sua <strong>capacidade intelectual</strong> de formular políticas públicas. Ficou "vazio" por dentro, dependente de empresas privadas e consultorias externas para tudo. É como se um hospital demitisse todos os médicos e dependesse de terceirizados para fazer cirurgias.</p>
+  </div>
+  <p style="color:var(--text2);">Na Q06, a FGV afirmou que os itens I, II e III eram corretos — incluindo o Estado Oco como crítica legítima ao modelo. Gabarito: <span class="hl-green">A (todas corretas)</span>.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">🗺️ MAPA MENTAL — Modelos de Gestão Pública</div>
+  <div class="mind-map">
+    <div style="text-align:center;"><div class="mind-center">MODELOS DE GESTÃO PÚBLICA NO BRASIL</div></div>
+    <div class="mind-row">
+      <div class="mind-branch red"><div class="mind-label">1. PATRIMONIALISMO (até 1930)</div>Sem separação público/privado<br>Nepotismo, fisiologismo<br>Cargos como "prebendas"</div>
+      <div class="mind-branch blue"><div class="mind-label">2. BUROCRACIA (1930–1995)</div>Mérito / Concurso Público<br>Controle a priori (processo)<br>DASP (1938 / Vargas)<br>Lentidão / Autorreferência</div>
+      <div class="mind-branch green"><div class="mind-label">3. GERENCIALISMO / NPM (1995→)</div>PDRAE / Bresser-Pereira<br>Controle a posteriori (resultado)<br>Descentralização / Publicização<br>OS + Contrato de Gestão<br>Cidadão-Cliente</div>
+      <div class="mind-branch gold"><div class="mind-label">CRÍTICA — Estado Oco</div>Excesso de terceirização<br>Estado sem "musculatura"<br>Dependência de privados</div>
+    </div>
+    <div class="mind-row" style="margin-top:0.5rem;">
+      <div class="mind-branch"><div class="mind-label">DL 200/67</div>Descentralização<br>↑ Adm. Indireta</div>
+      <div class="mind-branch"><div class="mind-label">CF/1988</div>Avanço Social<br>Retrocesso Burocrático</div>
+      <div class="mind-branch"><div class="mind-label">EC 19/1998</div>Inseriu "Eficiência"<br>no Art. 37 da CF</div>
+      <div class="mind-branch"><div class="mind-label">PUBLICIZAÇÃO ≠ PRIVATIZAÇÃO</div>OS ← Terceiro Setor<br>Contrato de Gestão</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">✅ CHECKLIST — Antes de resolver questões sobre este módulo</div>
+  <ul class="checklist">
+    <li>Sei as características de cada um dos 3 modelos (Patrimonialismo/Burocracia/Gerencialismo)?</li>
+    <li>Sei que o DASP foi criado em 1938 no Governo VARGAS (não JK)?</li>
+    <li>Sei que o DL 200/67 promoveu DESCENTRALIZAÇÃO (não centralização)?</li>
+    <li>Entendo que a CF/88 foi retrocesso em termos de gestão administrativa?</li>
+    <li>Sei diferenciar Publicização de Privatização com precisão?</li>
+    <li>Conheço o conceito de "Estado Oco" como crítica ao Gerencialismo?</li>
+    <li>Sei que NPM = Nova Gestão Pública = Gerencialismo (são sinônimos absolutos)?</li>
+    <li>Memorizo que controle a priori = Burocracia / controle a posteriori = Gerencial?</li>
+  </ul>
+</div>
+<div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+  <button class="btn btn-outline" onclick="showSection('mod1',null)">← Módulo 1</button>
+  <button class="btn btn-gold" onclick="showSection('mod3',null)">Próximo: Módulo 3 →</button>
+</div>
+</section>
+<!-- MÓDULO 3 -->
+<section id="mod3">
+<div class="sec-title">⚖️ Módulo 3 — Governança, Princípios e Gestão Moderna</div>
+<div class="sec-sub">Princípios constitucionais, bloco de legalidade, accountability e a nova gestão de pessoas. Temas das Q05 e Q08 do T02.</div>
+
+<div class="card">
+  <div class="card-title">1️⃣ OS PRINCÍPIOS DO ART. 37 — O "LIMPE" da CF/88</div>
+  <div class="block-law">
+    <div class="block-law-title">⚖️ Art. 37, caput — CF/1988</div>
+    <p>"A administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de <strong>L</strong>egalidade, <strong>I</strong>mpessoalidade, <strong>M</strong>oralidade, <strong>P</strong>ublicidade e <strong>E</strong>ficiência."</p>
+  </div>
+  <div class="tags">
+    <span class="tag tag-gold">L — Legalidade</span>
+    <span class="tag tag-gold">I — Impessoalidade</span>
+    <span class="tag tag-gold">M — Moralidade</span>
+    <span class="tag tag-gold">P — Publicidade</span>
+    <span class="tag tag-gold">E — Eficiência (EC 19/98)</span>
+  </div>
+  <p style="color:var(--text2);margin-top:0.75rem;">🧠 <strong>Mnemônico:</strong> <span class="hl">LIMPE</span> — o Estado deve estar sempre limpo. Eficiência foi inserida pela EC 19/1998, que veio do PDRAE de 1995.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">2️⃣ PRINCÍPIO DA LEGALIDADE — A Armadilha do "Somente a Lei"</div>
+  <p>Este é o princípio mais explorado pela FGV em pegadinhas. A distinção fundamental é:</p>
+  <div class="peg-vs">
+    <div class="peg-vs-item green">
+      <div class="peg-vs-label">✅ CIDADÃO COMUM</div>
+      Pode fazer <strong>tudo que a lei não proíbe</strong>. Princípio da autonomia da vontade. Liberdade como regra.
+    </div>
+    <div class="peg-vs-item blue" style="background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.3);color:#93c5fd;">
+      <div class="peg-vs-label" style="color:#60a5fa;">⚖️ ADMINISTRAÇÃO PÚBLICA</div>
+      Só pode fazer o que a lei <strong>manda ou autoriza</strong>. Subordinação à lei como regra. Ausência de autorização = proibição.
+    </div>
+  </div>
+
+  <div class="block-warn">
+    <div class="block-warn-title">⚠️ PEGADINHA CLÁSSICA — Q05, Assertiva III</div>
+    <p>A questão disse: "o princípio da legalidade determina que a Administração somente poderá executar as leis elaboradas pelo Poder Legislativo." — <span class="hl-red">ERRADO!</span></p>
+  </div>
+
+  <div class="block-doc">
+    <div class="block-doc-title">📚 Conceito Correto — Bloco de Legalidade (Juridicidade)</div>
+    <p>A Administração obedece ao <span class="hl">BLOCO DE LEGALIDADE</span> (sentido amplo). Isso inclui: Constituição Federal, leis do Congresso, Medidas Provisórias (editadas pelo Executivo), Súmulas Vinculantes do STF e Tratados Internacionais de Direitos Humanos. Reduzir a "lei" apenas ao que sai do Poder Legislativo é erro grave.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">3️⃣ PUBLICIDADE × IMPESSOALIDADE — O Casamento Doutrinário</div>
+  <div class="block-doc">
+    <div class="block-doc-title">📚 Doutrina Dominante — Q05, Assertiva IV (CORRETA)</div>
+    <p>A Publicidade não existe apenas para informar passivamente. Ela é a <strong>"vitrine" do Estado</strong> — o instrumento que <span class="hl">exterioriza e prova a Impessoalidade</span>. Quando o prefeito publica um edital de licitação no Diário Oficial (Publicidade), permite que a sociedade e os órgãos de controle (TCE, MP) fiscalizem se a obra foi contratada para o bem coletivo ou para favorecer um aliado (ferindo a Impessoalidade).</p>
+  </div>
+  <p style="color:var(--text2);">Memorize: <span class="hl">Publicidade</span> → transparência → controle social → prova da <span class="hl">Impessoalidade</span>. São princípios complementares e interdependentes.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">4️⃣ ACCOUNTABILITY — O Pilar da Democracia Moderna</div>
+  <p style="color:var(--text2);">A palavra <span class="hl">Accountability</span> não tem tradução exata para o português, mas vai muito além de "prestar contas". Ela engloba 3 obrigações simultâneas do gestor público:</p>
+  <div class="steps" style="grid-template-columns:1fr;">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Transparência</div><div class="step-desc">Dever de abrir as contas, contratos e dados ao público. Instrumentos: Lei de Acesso à Informação (LAI) e Portais da Transparência.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Prestação de Contas (Justificação)</div><div class="step-desc">Dever de explicar POR QUÊ o dinheiro foi gasto daquela forma e QUAIS foram os resultados obtidos. Não basta mostrar os números — precisa explicar as escolhas.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Responsabilização (Sanção)</div><div class="step-desc">O gestor deve RESPONDER com punições (demissão, multas, perda do cargo) se comprovada má-fé, corrupção ou incompetência grave. Sem sanção, accountability é palavra vazia.</div></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">5️⃣ NOVA GESTÃO DE PESSOAS — Superando o "Fiscalismo"</div>
+  <p style="color:var(--text2);">A Q08 do T02 cobrou a visão moderna de Gestão de Pessoas no setor público. Entenda as duas visões que precisam ser <strong>superadas</strong>:</p>
+  <div class="peg-vs">
+    <div class="peg-vs-item red">
+      <div class="peg-vs-label">❌ VISÃO ULTRAPASSADA (o que a banca coloca como errado)</div>
+      <strong>Ótica Fiscalista:</strong> servidor = despesa. Gerir = cortar salário, proibir concurso, punir mais.<br><br>
+      <strong>Visão Reducionista:</strong> servidor = carimbador de papel, sem criatividade ou autonomia.
+    </div>
+    <div class="peg-vs-item green">
+      <div class="peg-vs-label">✅ VISÃO MODERNA (gabarito — Alternativa C da Q08)</div>
+      Servidor = Capital Humano = Política Estratégica de Estado.<br><br>
+      3 Pilares: <strong>Mérito</strong> (recrutamento por competência + progressão por desempenho) + <strong>Flexibilidade</strong> (gestão por competências) + <strong>Responsabilização/Accountability</strong> (cobrar resultados).
+    </div>
+  </div>
+  <div class="block-warn">
+    <div class="block-warn-title">⚠️ Armadilha — Tempo de Serviço (Letra E da Q08)</div>
+    <p>A banca colocou como opção: "Adotar exclusivamente critérios de tempo de serviço e estabilidade." Isso é a visão burocrática reducionista. <span class="hl-red">Errado!</span> A visão moderna exige <strong>avaliação de desempenho</strong> como critério principal de progressão.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🗺️ MAPA MENTAL — Governança, Princípios e Gestão Moderna</div>
+  <div class="mind-map">
+    <div style="text-align:center;"><div class="mind-center">GOVERNANÇA E PRINCÍPIOS</div></div>
+    <div class="mind-row">
+      <div class="mind-branch gold"><div class="mind-label">LIMPE — Art. 37 CF/88</div>L - Legalidade<br>I - Impessoalidade<br>M - Moralidade<br>P - Publicidade<br>E - Eficiência (EC 19/98)</div>
+      <div class="mind-branch blue"><div class="mind-label">LEGALIDADE</div>Admin. → só o que lei manda<br>Bloco de Legalidade:<br>CF + Leis + MP + SV STF<br>≠ apenas leis do Legislativo</div>
+      <div class="mind-branch green"><div class="mind-label">PUBLICIDADE × IMPESSOALIDADE</div>Publicidade = vitrine do Estado<br>Exterioriza a Impessoalidade<br>Permite controle social<br>(TCE, MP, cidadão)</div>
+      <div class="mind-branch"><div class="mind-label">ACCOUNTABILITY</div>1. Transparência<br>2. Prestação de Contas<br>3. Responsabilização (sanção)</div>
+      <div class="mind-branch green"><div class="mind-label">GESTÃO MODERNA DE PESSOAS</div>Servidor = Capital Humano<br>Mérito + Flexibilidade<br>+ Responsabilização<br>≠ tempo de serviço</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">✅ CHECKLIST — Antes de resolver questões sobre este módulo</div>
+  <ul class="checklist">
+    <li>Sei a ordem do LIMPE e o significado de cada letra?</li>
+    <li>Entendo que Eficiência foi inserida pela EC 19/98 (não estava na redação original)?</li>
+    <li>Sei que a Administração obedece ao Bloco de Legalidade (não apenas às leis do Legislativo)?</li>
+    <li>Entendo que Publicidade exterioriza e prova a Impessoalidade?</li>
+    <li>Sei os 3 pilares da Accountability (Transparência + Prestação de Contas + Responsabilização)?</li>
+    <li>Sei que Accountability ≠ apenas "prestar contas"?</li>
+    <li>Entendo a visão moderna de Gestão de Pessoas (mérito + flexibilidade + responsabilização)?</li>
+    <li>Desconfio de questões que dizem "só as leis do Parlamento" ou "só tempo de serviço"?</li>
+  </ul>
+</div>
+<div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+  <button class="btn btn-outline" onclick="showSection('mod2',null)">← Módulo 2</button>
+  <button class="btn btn-gold" onclick="showSection('metodologia',null)">Próximo: Método Tropa de Elite →</button>
+</div>
+</section>
+<!-- METODOLOGIA -->
+<section id="metodologia">
+<div class="sec-title">🎯 DA Sem Trauma — Método Tropa de Elite</div>
+<div class="sec-sub">8 passos para resolver qualquer questão de Direito Administrativo da FGV sem travar. Aplique sempre, em ordem.</div>
+
+<div class="steps">
+  <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Identifique o Tema do Enunciado</div><div class="step-desc">Qual instituto jurídico a questão está cobrando? Sentido da AP? Modelo de gestão? Princípio? Reforma? Função administrativa? Nomeie antes de ler as alternativas.</div></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Separe as Palavras-Chave</div><div class="step-desc">Destaque mentalmente os termos técnicos: "sentido subjetivo", "fomento", "patrimonialismo", "publicização", "accountability". Cada palavra tem peso técnico específico.</div></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Identifique o que a Questão Cobra</div><div class="step-desc">É lei seca (literalidade de artigo)? Doutrina (conceito de Di Pietro, CABM)? Caso prático (aplique o conceito a uma situação real)? Cada tipo exige uma abordagem diferente.</div></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Procure Troca de Conceitos</div><div class="step-desc">A FGV adora colocar a definição do instituto "A" e chamar de "B". Ex: definição de Burocracia sendo chamada de Gerencialismo. Identifique o "embaralhamento de sinônimos".</div></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Acione o Alerta Vermelho para Palavras Absolutas</div><div class="step-desc">As palavras <span class="hl-red">"sempre", "nunca", "somente", "exclusivamente", "apenas", "obrigatoriamente"</span> são red flags. No Direito Administrativo, raramente algo é absoluto. Desconfie e busque a exceção.</div></div></div>
+  <div class="step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Compare com a Doutrina Dominante</div><div class="step-desc">O enunciado ou alternativa está alinhado ao que Di Pietro, CABM, Hely Meirelles e Matheus Carvalho ensinam? Se contradiz a doutrina majorit ária, provavelmente está errado.</div></div></div>
+  <div class="step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Elimine as Alternativas Absurdas</div><div class="step-desc">A FGV sempre coloca ao menos 1 ou 2 alternativas claramente erradas para separar quem estudou de quem não estudou. Elimine primeiro as absurdas, concentre na disputa entre as restantes.</div></div></div>
+  <div class="step"><div class="step-num">8</div><div class="step-body"><div class="step-title">Marque a Opção Mais Técnica</div><div class="step-desc">Entre as sobreviventes, escolha a que usa linguagem mais precisa, mais próxima da doutrina e da lei. Fuja do senso comum. A FGV premia o candidato técnico.</div></div></div>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-title">🔥 Aplicação Prática — Exemplo com Q07 do T02</div>
+  <p style="color:var(--text2);"><strong>Passo 1:</strong> Tema = Modelos de gestão pública (Patrimonialismo/Burocracia/Gerencialismo)<br>
+  <strong>Passo 2:</strong> Palavras-chave: "flexibilidade", "descentralização", "patrimonialismo", "burocrático", "Nova Gestão Pública"<br>
+  <strong>Passo 3:</strong> Doutrina sobre características de cada modelo<br>
+  <strong>Passo 4:</strong> Letra A diz que Burocracia = flexibilidade e descentralização → Troca de conceitos! (isso é o Gerencial)<br>
+  <strong>Passo 5:</strong> Letra E usa "somente" implícito ao dizer que NPM é baseada em "normas" → isso é a Burocracia de Weber<br>
+  <strong>Passo 7:</strong> Eliminei A, B, D, E por absurdos conceituais<br>
+  <strong>Passo 8:</strong> Letra C — "Gerencial: práticas do setor privado, eficiência, competição e foco em resultados" → Correto!</p>
+</div>
+<div style="margin-top:1rem;"><button class="btn btn-gold" onclick="showSection('tradutor',null)">Próximo: Tradutor da FGV →</button></div>
+</section>
+
+<!-- TRADUTOR FGV -->
+<section id="tradutor">
+<div class="sec-title">🔤 Tradutor da FGV</div>
+<div class="sec-sub">Como decodificar a linguagem técnica da banca. Cada termo tem um peso jurídico específico que muda o sentido da alternativa.</div>
+<div class="trad-grid">
+  <div class="trad-card"><div class="trad-word">"em regra" / "via de regra"</div><div class="trad-meaning">⚠️ Cuidado! Existe exceção. A FGV pode cobrar exatamente a exceção logo em seguida. Não generalize.</div><div class="trad-tip">Ex: "Em regra, a AP obedece ao princípio da legalidade" → procure a exceção ou a complementação.</div></div>
+  <div class="trad-card"><div class="trad-word">"somente" / "apenas" / "exclusivamente"</div><div class="trad-meaning">🔴 Palavra restritiva = alerta vermelho. Raramente algo é absoluto em Dir. Administrativo. Desconfie sempre.</div><div class="trad-tip">Ex Q05: "somente poderá executar as leis elaboradas pelo Poder Legislativo" → ERRADO (bloco de legalidade é mais amplo).</div></div>
+  <div class="trad-card"><div class="trad-word">"sempre" / "nunca"</div><div class="trad-meaning">🔴 Palavras absolutas são armadilhas. No Dir. Administrativo, quase tudo tem exceção. Se a alternativa usa esses termos, suspeite.</div><div class="trad-tip">Exceção: alguns princípios possuem aplicação absoluta — verifique antes de eliminar automaticamente.</div></div>
+  <div class="trad-card"><div class="trad-word">"poder-dever"</div><div class="trad-meaning">📌 A Administração não apenas pode agir — ela DEVE agir quando a lei exige. Não é faculdade, é obrigação.</div><div class="trad-tip">Ex: O poder de polícia é poder-dever — o agente é obrigado a fiscalizar, não apenas autorizado.</div></div>
+  <div class="trad-card"><div class="trad-word">"discricionariedade"</div><div class="trad-meaning">📌 Liberdade de escolha dentro dos LIMITES da lei. NÃO é liberdade total. O administrador escolhe dentro do que a lei permite.</div><div class="trad-tip">Discricionariedade ≠ arbitrariedade. Quem age além dos limites legais age com excesso de poder.</div></div>
+  <div class="trad-card"><div class="trad-word">"fomento"</div><div class="trad-meaning">📌 O Estado incentiva/estimula indiretamente, mas NÃO presta o serviço diretamente. Terceiro setor executa com apoio estatal.</div><div class="trad-tip">Instrumentos: subvenção, isenção fiscal, desapropriação em favor de entidade sem fins lucrativos.</div></div>
+  <div class="trad-card"><div class="trad-word">"publicização"</div><div class="trad-meaning">📌 Transferência de serviços NÃO exclusivos para o Terceiro Setor (OS). O Estado financia e controla via Contrato de Gestão.</div><div class="trad-tip">≠ Privatização (que vende empresa estatal com fins lucrativos para o mercado).</div></div>
+  <div class="trad-card"><div class="trad-word">"bloco de legalidade" / "juridicidade"</div><div class="trad-meaning">📌 A AP obedece não apenas às leis do Congresso, mas à CF, MP, Súmulas Vinculantes e Tratados internacionais.</div><div class="trad-tip">Se a questão diz "somente as leis do Legislativo" → ERRADO. Bloco é mais amplo.</div></div>
+  <div class="trad-card"><div class="trad-word">"accountability"</div><div class="trad-meaning">📌 Muito mais que "prestar contas". É o tripé: Transparência + Prestação de Contas + Responsabilização (sanção).</div><div class="trad-tip">Sem sanção, accountability é letra morta. A punição é parte essencial do conceito.</div></div>
+  <div class="trad-card"><div class="trad-word">"controle a priori" × "controle a posteriori"</div><div class="trad-meaning">📌 A priori = antes do ato (Burocracia). A posteriori = depois, no resultado (Gerencialismo).</div><div class="trad-tip">Se questão fala em "foco nos processos" → Burocracia. "Foco nos resultados" → Gerencialismo.</div></div>
+  <div class="trad-card"><div class="trad-word">"Estado Oco" (Hollow State)</div><div class="trad-meaning">📌 Crítica ao Gerencialismo: Estado que terceirizou tanto que perdeu capacidade de formular políticas próprias.</div><div class="trad-tip">Palavra-chave de questões de alto nível da FGV. Apareceu na Q06 do T02.</div></div>
+  <div class="trad-card"><div class="trad-word">"sentido orgânico" / "sentido formal"</div><div class="trad-meaning">📌 SINÔNIMOS de "sentido subjetivo". Todos respondem "quem está fazendo?" (pessoas jurídicas, órgãos, agentes).</div><div class="trad-tip">Armadilha clássica: FGV usa "formal" quando você está esperando "subjetivo".</div></div>
+</div>
+<div style="margin-top:1rem;"><button class="btn btn-gold" onclick="showSection('pegadinhas',null)">Próximo: Pegadinhas da FGV →</button></div>
+</section>
+<!-- PEGADINHAS -->
+<section id="pegadinhas">
+<div class="sec-title">⚠️ Pegadinhas da FGV — Treinamento 02</div>
+<div class="sec-sub">Armadilhas reais extraídas das 11 questões deste treinamento. Estude cada uma e nunca mais erre por elas.</div>
+
+<div class="peg-card">
+  <div class="peg-title">⚠️ PEGADINHA 01 — Embaralhamento de Sinônimos (Q02 e Q03)</div>
+  <div class="peg-text">A FGV mistura os trios de sinônimos para confundir. O candidato decora "Subjetivo × Objetivo" mas esquece que <strong>Formal = Subjetivo = Orgânico</strong> e <strong>Material = Objetivo = Funcional</strong>.</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red"><div class="peg-vs-label">❌ Como a FGV ataca</div>"O sentido <em>material</em> se refere aos órgãos e pessoas jurídicas." → ERRADO! Material = atividade (sentido objetivo).</div>
+    <div class="peg-vs-item green"><div class="peg-vs-label">✅ Resposta Correta</div>Sentido <strong>subjetivo/formal/orgânico</strong> = pessoas jurídicas + órgãos + agentes. Sentido <strong>objetivo/material/funcional</strong> = atividade (Serviço Público, Poder de Polícia, Fomento, Intervenção).</div>
+  </div>
+</div>
+
+<div class="peg-card">
+  <div class="peg-title">⚠️ PEGADINHA 02 — Extroversa ≠ Exterior (Q04)</div>
+  <div class="peg-text">A banca criou alternativas dizendo que "extroversa" se refere a "organismos internacionais" e à forma como o Brasil se relaciona com "estados do exterior". Isso é absurdo jurídico.</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red"><div class="peg-vs-label">❌ Armadilha semântica</div>"Extroversa" → candidato associa a "exterior/estrangeiro" pelo senso comum. A banca constrói alternativas exatamente para capturar esse candidato.</div>
+    <div class="peg-vs-item green"><div class="peg-vs-label">✅ Correto</div>Extroversa = relação jurídica <strong>externa</strong> entre o Estado e os <strong>administrados brasileiros</strong> (cidadãos). Nada a ver com relações internacionais.</div>
+  </div>
+</div>
+
+<div class="peg-card">
+  <div class="peg-title">⚠️ PEGADINHA 03 — Legalidade Restrita × Bloco de Legalidade (Q05, Item III)</div>
+  <div class="peg-text">A questão afirmou: "o princípio da legalidade determina que a Administração <em>somente</em> poderá executar as leis elaboradas pelo Poder Legislativo." — ERRADO!</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red"><div class="peg-vs-label">❌ O erro</div>Reduzir a legalidade apenas às leis do Congresso ignora que a AP também obedece à CF, Medidas Provisórias, Súmulas Vinculantes e Tratados internacionais.</div>
+    <div class="peg-vs-item green"><div class="peg-vs-label">✅ Bloco de Legalidade</div>CF + Leis formais + MP + Súmulas Vinculantes STF + Tratados de Direitos Humanos. A AP obedece a todo esse bloco normativo.</div>
+  </div>
+</div>
+
+<div class="peg-card">
+  <div class="peg-title">⚠️ PEGADINHA 04 — "Só o Executivo Administra" (Q05, Item I)</div>
+  <div class="peg-text">O item I da Q05 afirmou que a Administração Pública em sentido orgânico inclui pessoas e órgãos "mas NÃO por órgãos do Legislativo e do Judiciário." — ERRADO!</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red"><div class="peg-vs-label">❌ Erro clássico do iniciante</div>Pensar que apenas o Executivo exerce função administrativa. Função típica não é exclusiva — os outros Poderes também administram de forma atípica.</div>
+    <div class="peg-vs-item green"><div class="peg-vs-label">✅ Correto</div>Quando a Câmara dos Deputados faz licitação para comprar computadores ou o TJ abre concurso público, eles exercem função administrativa. Os 3 Poderes fazem parte da AP em sentido orgânico quando administram.</div>
+  </div>
+</div>
+
+<div class="peg-card">
+  <div class="peg-title">⚠️ PEGADINHA 05 — Troca Histórica dos Modelos (Q07 e Q09)</div>
+  <div class="peg-text">A FGV pega o marco histórico de um modelo e associa a outro. Ex: coloca as características da Burocracia e chama de Gerencialismo; coloca a criação do DASP no governo JK.</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red"><div class="peg-vs-label">❌ Armadilhas reais do T02</div>Q07-B: "DASP foi criado no governo JK" → ERRADO (foi Vargas/1938). Q07-A: "Burocracia = flexibilidade e descentralização" → ERRADO (isso é o Gerencial). Q07-E: Descreveu a Burocracia de Weber e chamou de NPM.</div>
+    <div class="peg-vs-item green"><div class="peg-vs-label">✅ Memorize a tabela</div>DASP = 1938 = Vargas = Burocracia. DL 200/67 = descentralização. CF/88 = retrocesso burocrático. PDRAE = 1995 = Bresser-Pereira = Gerencial.</div>
+  </div>
+</div>
+
+<div class="peg-card">
+  <div class="peg-title">⚠️ PEGADINHA 06 — Publicização ≠ Privatização (Q11)</div>
+  <div class="peg-text">A FGV adora colocar "transferência para organizações" e o candidato confunde Publicização com Privatização ou Estatização.</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red"><div class="peg-vs-label">❌ Como confundir</div>Ver "transferência para entidade privada" e marcar "Privatização". Ou ver "atividades não exclusivas" e marcar "Estatização".</div>
+    <div class="peg-vs-item green"><div class="peg-vs-label">✅ Regra de ouro</div>Privatização = venda de empresa lucrativa ao mercado privado (ex: Vale). Publicização = transferência de serviço social/cultural sem fins lucrativos para OS do Terceiro Setor + Contrato de Gestão.</div>
+  </div>
+</div>
+
+<div class="peg-card">
+  <div class="peg-title">⚠️ PEGADINHA 07 — A Armadilha do Texto Sagrado — CF/88 (Q09)</div>
+  <div class="peg-text">O candidato tem medo de marcar qualquer alternativa crítica à Constituição de 1988. A FGV explora esse medo.</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red"><div class="peg-vs-label">❌ O medo do candidato</div>"Como vou marcar que a CF/88 foi um retrocesso? Ela é a Constituição Cidadã!"</div>
+    <div class="peg-vs-item green"><div class="peg-vs-label">✅ Separar as análises</div>CF/88 = avanço absoluto em direitos sociais e democracia. CF/88 = retrocesso burocrático em gestão administrativa (engessou a máquina). Ambas as coisas são verdadeiras ao mesmo tempo.</div>
+  </div>
+</div>
+
+<div class="peg-card">
+  <div class="peg-title">⚠️ PEGADINHA 08 — Fomento × Desapropriação (Q01)</div>
+  <div class="peg-text">O candidato vê "desapropriação em favor de entidades privadas" e pensa: "impossível! Desapropriar para dar a um privado é ilegal."</div>
+  <div class="peg-vs">
+    <div class="peg-vs-item red"><div class="peg-vs-label">❌ Confusão do candidato</div>Associar desapropriação sempre à utilização pública direta pelo Estado. Achar que dar a um privado é sempre irregular.</div>
+    <div class="peg-vs-item green"><div class="peg-vs-label">✅ Di Pietro — Fomento</div>Se o beneficiário for entidade privada SEM FINS LUCRATIVOS que presta serviço de utilidade pública (hospital filantrópico, clube beneficente), a desapropriação em seu favor é instrumento legítimo de Fomento. A doutrina é pacífica.</div>
+  </div>
+</div>
+<div style="margin-top:1rem;"><button class="btn btn-gold" onclick="showSection('revisao',null)">Próximo: Revisão de Guerra →</button></div>
+</section>
+<!-- REVISÃO DE GUERRA -->
+<section id="revisao">
+<div class="sec-title">🚀 Revisão de Guerra — Treinamento 02</div>
+<div class="sec-sub">Frases curtas, fortes e memorizáveis. Leia antes de entrar em qualquer questão sobre esses temas.</div>
+<div class="war-grid">
+  <div class="war-item"><strong>Sentido Subjetivo = Formal = Orgânico.</strong> Quem? Pessoas jurídicas + órgãos + agentes.</div>
+  <div class="war-item"><strong>Sentido Objetivo = Material = Funcional.</strong> O quê? Serviço Público, Poder de Polícia, Fomento, Intervenção.</div>
+  <div class="war-item"><strong>Fomento ≠ Serviço Público.</strong> Fomento incentiva indiretamente. Serviço Público presta diretamente.</div>
+  <div class="war-item"><strong>Extroversa = Estado × Cidadão.</strong> Nada a ver com relações internacionais. "Extro" ≠ exterior/estrangeiro.</div>
+  <div class="war-item"><strong>Os 3 Poderes administram.</strong> Executivo (típico), Legislativo e Judiciário (atípico). Nenhum tem exclusividade.</div>
+  <div class="war-item"><strong>Patrimonialismo → Burocracia → Gerencialismo.</strong> Cada modelo surgiu para corrigir o anterior.</div>
+  <div class="war-item"><strong>DASP = 1938 = Vargas = Burocracia.</strong> Não confunda com JK. Não confunda com Gerencialismo.</div>
+  <div class="war-item"><strong>DL 200/67 = descentralização</strong>, não centralização. Inflou a Administração Indireta.</div>
+  <div class="war-item"><strong>CF/88 = retrocesso burocrático</strong> (gestão) + avanço democrático (direitos). Separe as análises.</div>
+  <div class="war-item"><strong>PDRAE = 1995 = Bresser-Pereira = Gerencialismo = NPM.</strong> São sinônimos absolutos.</div>
+  <div class="war-item"><strong>Publicização ≠ Privatização.</strong> OS + Contrato de Gestão ≠ venda de empresa lucrativa ao mercado.</div>
+  <div class="war-item"><strong>Estado Oco = crítica ao Gerencialismo.</strong> Excesso de terceirização esvazia a capacidade do Estado.</div>
+  <div class="war-item"><strong>LIMPE:</strong> Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência. Art. 37 CF/88.</div>
+  <div class="war-item"><strong>Eficiência veio depois.</strong> EC 19/1998 inseriu o "E" do LIMPE. Não estava na redação original da CF/88.</div>
+  <div class="war-item"><strong>Bloco de Legalidade:</strong> CF + Leis + MP + Súmulas Vinculantes + Tratados. Não é apenas o que sai do Legislativo.</div>
+  <div class="war-item"><strong>Publicidade exterioriza a Impessoalidade.</strong> A vitrine do Estado permite o controle social.</div>
+  <div class="war-item"><strong>Accountability = 3 pilares:</strong> Transparência + Prestação de Contas + Responsabilização (sanção).</div>
+  <div class="war-item"><strong>Gestão moderna:</strong> Servidor = Capital Humano. Mérito + Flexibilidade + Responsabilização. Não é só "tempo de serviço".</div>
+  <div class="war-item"><strong>Palavra absoluta = alerta vermelho.</strong> "Somente", "sempre", "nunca", "exclusivamente" em Dir. Administrativo quase sempre escondem exceção.</div>
+  <div class="war-item"><strong>Controle a priori = Burocracia. Controle a posteriori = Gerencialismo.</strong> O foco muda do processo para o resultado.</div>
+  <div class="war-item"><strong>Administração Introversa:</strong> olhar para dentro (hierarquia, organização interna). <strong>Extroversa:</strong> olhar para fora (cidadão).</div>
+  <div class="war-item"><strong>NPM = New Public Management = Nova Gestão Pública.</strong> Todos os mesmos. FGV usa os três para confundir.</div>
+</div>
+<div style="margin-top:1.5rem;text-align:center;">
+  <button class="btn btn-gold" onclick="showSection('flashcards',null)">🧠 Ir para Flashcards</button>
+  <button class="btn btn-blue" onclick="showSection('quiz',null)" style="margin-left:0.75rem;">❓ Ir para Questões</button>
+</div>
+</section>
+<!-- FLASHCARDS -->
+<section id="flashcards">
+<div class="sec-title">🧠 Flashcards Interativos</div>
+<div class="sec-sub">Clique no card para revelar a resposta. Use os botões para navegar. Memorização ativa baseada nos temas do T02.</div>
+<div class="fc-container">
+  <div class="fc-card" id="fcCard" onclick="flipCard()">
+    <div class="fc-front"><div class="fc-label">❓ Pergunta — clique para ver a resposta</div><div class="fc-question" id="fcQuestion"></div></div>
+    <div class="fc-back"><div class="fc-label">✅ Resposta</div><div class="fc-answer" id="fcAnswer"></div></div>
+  </div>
+</div>
+<div class="fc-hint">Clique no card para virar</div>
+<div class="fc-nav">
+  <button class="btn btn-outline" onclick="prevCard()">← Anterior</button>
+  <span class="fc-counter" id="fcCounter">1 / 20</span>
+  <button class="btn btn-outline" onclick="nextCard()">Próximo →</button>
+</div>
+<div style="text-align:center;margin-top:1rem;">
+  <button class="btn btn-gold" onclick="showSection('quiz',null)">❓ Ir para Questões</button>
+</div>
+</section>
+<!-- QUIZ -->
+<section id="quiz">
+<div class="sec-title">📝 Questões FGV Comentadas — Treinamento 02</div>
+<div class="sec-sub">11 questões reais da FGV. Gabarito imediato, análise item a item, pegadinhas e dica final.</div>
+
+<div id="quizMenu">
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterQuiz('all',this)">Todas (11)</button>
+    <button class="filter-btn" onclick="filterQuiz('sentidos',this)">Sentidos da AP</button>
+    <button class="filter-btn" onclick="filterQuiz('modelos',this)">Modelos de Gestão</button>
+    <button class="filter-btn" onclick="filterQuiz('principios',this)">Princípios</button>
+  </div>
+  <div style="display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap;">
+    <button class="btn btn-gold" onclick="startSimulado()">🎯 Simulado Completo</button>
+    <div id="scoreDisplay" style="display:none;background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:0.5rem 1rem;font-size:0.85rem;color:var(--gold);align-items:center;display:none;"></div>
+  </div>
+  <div class="quiz-list" id="quizList"></div>
+</div>
+
+<div class="quiz-area" id="quizArea">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+    <button class="btn btn-outline" onclick="backToList()">← Lista de Questões</button>
+    <span id="quizProgress" style="color:var(--text2);font-size:0.85rem;"></span>
+  </div>
+  <div class="q-enunciado">
+    <div class="q-header">
+      <span class="q-num" id="qNum"></span>
+      <span class="q-assunto" id="qAssunto"></span>
+    </div>
+    <div class="q-text" id="qEnunciado"></div>
+    <ul class="q-items" id="qItens" style="display:none;"></ul>
+  </div>
+  <div class="alt-list" id="altList"></div>
+  <div class="q-actions">
+    <button class="btn btn-gold" id="btnConfirm" onclick="confirmAnswer()" style="display:none;">✔ Confirmar Resposta</button>
+    <button class="btn btn-outline" id="btnNext" onclick="nextQuestion()" style="display:none;">Próxima Questão →</button>
+    <button class="btn btn-blue" id="btnFinish" onclick="showFinal()" style="display:none;">🏁 Ver Resultado Final</button>
+  </div>
+  <div class="q-feedback" id="qFeedback">
+    <div class="feedback-title" id="feedbackTitle"></div>
+    <div class="feedback-section"><div class="feedback-label">📌 GABARITO</div><div class="feedback-text" id="fbGabarito"></div></div>
+    <div class="feedback-section"><div class="feedback-label">💬 COMENTÁRIO COMPLETO</div><div class="feedback-text" id="fbComentario"></div></div>
+    <div class="feedback-section"><div class="feedback-label">⚠️ PEGADINHA DA FGV</div><div class="feedback-text" id="fbPegadinha"></div></div>
+    <div class="feedback-section"><div class="feedback-label">🎯 DICA FINAL</div><div class="feedback-text" id="fbDica"></div></div>
+  </div>
+</div>
+
+<div class="quiz-area" id="finalArea">
+  <div class="score-card">
+    <div style="font-size:1.1rem;color:var(--text2);margin-bottom:0.5rem;">🏁 Resultado Final — Simulado T02</div>
+    <div class="score-num" id="finalScore"></div>
+    <div class="score-label" id="finalLabel"></div>
+    <div style="margin-top:1rem;" id="finalMsg"></div>
+  </div>
+  <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
+    <button class="btn btn-gold" onclick="restartQuiz()">🔄 Reiniciar Simulado</button>
+    <button class="btn btn-outline" onclick="backToList()">← Lista de Questões</button>
+  </div>
+</div>
+</section>
+</main>
+<script>
+// ========== NAVIGATION ==========
+function showSection(id, el) {
+  document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  updateProgress();
+}
+function toggleMenu() {
+  document.getElementById('navMobile').classList.toggle('open');
+}
+
+// ========== PROGRESS ==========
+const visited = new Set();
+function updateProgress() {
+  const sections = ['mod1','mod2','mod3','metodologia','tradutor','pegadinhas','revisao','flashcards','quiz'];
+  sections.forEach(s => { if (document.getElementById(s).classList.contains('active')) visited.add(s); });
+  const pct = Math.round((visited.size / sections.length) * 100);
+  const fill = document.getElementById('progressFill');
+  const txt = document.getElementById('progressPct');
+  if (fill) { fill.style.width = pct + '%'; }
+  if (txt) txt.textContent = pct + '%';
+}
+
+// ========== FLASHCARDS ==========
+const flashcards = [
+  {q:"O que é Administração Pública em sentido subjetivo?", a:"É o conjunto de pessoas jurídicas (Adm. Direta e Indireta), órgãos públicos e agentes públicos incumbidos de executar a função administrativa. Responde ao 'QUEM'. Sinônimos: sentido formal e orgânico."},
+  {q:"O que é Administração Pública em sentido objetivo?", a:"É a própria atividade administrativa exercida pelo Estado: Serviço Público, Poder de Polícia, Fomento e Intervenção. Responde ao 'O QUÊ'. Sinônimos: sentido material e funcional."},
+  {q:"Quais são os sinônimos do sentido subjetivo da Administração Pública?", a:"Sentido Subjetivo = Sentido Formal = Sentido Orgânico. Todos respondem à pergunta 'quem está fazendo?' — o sujeito da ação estatal."},
+  {q:"O que é a função administrativa de Fomento?", a:"É a atividade estatal de incentivo indireto à iniciativa privada de utilidade pública. O Estado não presta o serviço diretamente, mas estimula por meio de subvenções, isenções fiscais e desapropriações em favor de entidades sem fins lucrativos."},
+  {q:"O que é Administração Pública Extroversa?", a:"É o conjunto de relações jurídicas externas entre o Poder Público e os particulares (administrados). É o 'balcão de atendimento' do Estado — onde ele multa, presta serviços e cobra tributos do cidadão."},
+  {q:"O que é Administração Pública Introversa?", a:"São as relações internas do Estado: hierarquia entre órgãos, estatuto dos servidores, organização das repartições. O Estado olhando para dentro de si mesmo."},
+  {q:"Quais são os 3 modelos de Administração Pública e suas épocas?", a:"1. Patrimonialismo (até 1930): confusão público/privado, nepotismo. 2. Burocracia (a partir de 1930): mérito, rigidez, controle a priori. 3. Gerencialismo/NPM (a partir de 1995): eficiência, resultados, controle a posteriori."},
+  {q:"O que foi o DASP e quando foi criado?", a:"O Departamento Administrativo do Serviço Público foi criado em 1938, no Estado Novo (Governo Getúlio Vargas). Foi o marco inicial da implantação do modelo burocrático no Brasil: concurso público, centralização, profissionalização."},
+  {q:"O que foi o PDRAE e quem o criou?", a:"O Plano Diretor da Reforma do Aparelho do Estado, criado em 1995 no Governo FHC, liderado pelo Ministro Bresser-Pereira. Implantou definitivamente o Gerencialismo (Nova Gestão Pública/NPM) no Brasil."},
+  {q:"O que é Publicização no contexto do PDRAE?", a:"É a transferência de serviços não exclusivos do Estado (hospitais, universidades, museus) para o Terceiro Setor (Organizações Sociais), com o Estado mantendo financiamento e controle via Contrato de Gestão. Diferente de Privatização."},
+  {q:"O que é o 'Estado Oco' (Hollow State)?", a:"É a principal crítica ao modelo gerencial: o Estado terceirizou tanto suas funções que perdeu a capacidade intelectual de formular políticas públicas próprias, ficando dependente de empresas privadas e consultorias externas."},
+  {q:"O que são os princípios do LIMPE?", a:"L-Legalidade, I-Impessoalidade, M-Moralidade, P-Publicidade, E-Eficiência. Estão no Art. 37, caput, da CF/88. A Eficiência foi inserida pela EC 19/1998, após o PDRAE de 1995."},
+  {q:"O que é o Bloco de Legalidade (juridicidade)?", a:"A Administração Pública não obedece apenas às leis formais do Poder Legislativo, mas a todo o bloco normativo: Constituição Federal, Medidas Provisórias, Súmulas Vinculantes do STF e Tratados Internacionais de Direitos Humanos."},
+  {q:"Como a Publicidade se relaciona com a Impessoalidade?", a:"A Publicidade é o instrumento que exterioriza e prova a Impessoalidade. Ao publicar seus atos, o Estado permite que a sociedade e os órgãos de controle (TCE, MP) verifiquem se o ato foi praticado para o interesse coletivo ou para favorecer particulares."},
+  {q:"O que é Accountability?", a:"É o tripé democrático do gestor público: 1) Transparência (abrir as contas ao público); 2) Prestação de Contas — justificar como o dinheiro foi gasto; 3) Responsabilização — sujeição a punições por má-fé ou incompetência grave."},
+  {q:"Qual a diferença entre controle a priori e a posteriori?", a:"A priori (antes do ato) = característico do modelo Burocrático — foco nos processos. A posteriori (depois, nos resultados) = característico do modelo Gerencial — foco na eficiência e entrega."},
+  {q:"O que o DL 200/67 promoveu na Administração Pública brasileira?", a:"Promoveu forte descentralização, criando centenas de autarquias, empresas públicas e sociedades de economia mista (Administração Indireta). Foi a primeira tentativa (embora distorcida) de flexibilização do modelo burocrático."},
+  {q:"Por que a CF/88 é considerada um 'retrocesso burocrático' pela doutrina?", a:"Em termos de gestão administrativa, a CF/88 engessou a máquina: exigiu Regime Único, licitação obrigatória para tudo, estabilidade rígida e centralizou o poder. Isso tornou o Estado caro, lento e ineficiente — apesar de seus avanços em direitos sociais e democracia."},
+  {q:"Qual a diferença entre o modelo burocrático e o gerencial no tratamento do cidadão?", a:"Burocracia: o cidadão é um número na fila, subordinado à rigidez dos processos. Gerencialismo: o cidadão é visto como 'cliente/usuário' — o foco da máquina é atender suas demandas reais com eficiência e qualidade."},
+  {q:"O que é a gestão moderna de pessoas no setor público?", a:"Superação da 'ótica fiscalista' (servidor = despesa). O servidor é Capital Humano e Política Estratégica de Estado. Pilares: Mérito (recrutamento e progressão por desempenho), Flexibilidade (gestão por competências) e Responsabilização (accountability)."}
+];
+
+let currentCard = 0;
+let isFlipped = false;
+
+function renderCard() {
+  const card = flashcards[currentCard];
+  document.getElementById('fcQuestion').textContent = card.q;
+  document.getElementById('fcAnswer').textContent = card.a;
+  document.getElementById('fcCounter').textContent = (currentCard + 1) + ' / ' + flashcards.length;
+  const el = document.getElementById('fcCard');
+  el.classList.remove('flipped');
+  isFlipped = false;
+}
+function flipCard() {
+  document.getElementById('fcCard').classList.toggle('flipped');
+  isFlipped = !isFlipped;
+}
+function nextCard() {
+  currentCard = (currentCard + 1) % flashcards.length;
+  renderCard();
+}
+function prevCard() {
+  currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+  renderCard();
+}
+renderCard();
+
+// ========== QUIZ DATA ==========
+const questions = [
+  {
+    id:1, tag:'sentidos',
+    num:'Questão 01', ano:'FGV 2024 | AL-PR',
+    assunto:'Funções Administrativas — Fomento',
+    enunciado:'A Administração Pública abrange as atividades exercidas pelas pessoas jurídicas, órgãos e agentes incumbidos de atender concretamente às necessidades coletivas; corresponde à função administrativa, atribuída preferencialmente aos órgãos do Poder Executivo.\n\nAssinale a opção que compreende a função administrativa de fomento.',
+    itens:[],
+    alts:[
+      {l:'A', t:'Restrições impostas por lei ao exercício de direitos individuais em benefício do interesse coletivo.'},
+      {l:'B', t:'Atividades que, por sua essencialidade ou relevância para a coletividade, foram assumidas pelo Estado.'},
+      {l:'C', t:'Regulamentação e fiscalização da atividade econômica de natureza privada.'},
+      {l:'D', t:'Atividade estatal de intervenção indireta sobre a conduta dos sujeitos públicos e privados, de modo permanente e sistemático, para implementar as políticas de governo.'},
+      {l:'E', t:'Desapropriações que favoreçam entidades privadas sem fins lucrativos.'}
+    ],
+    gabarito:'E',
+    comentario:'A) Errada — Conceito de Poder de Polícia (restrição de direitos individuais em prol do coletivo). B) Errada — Conceito de Serviço Público (atividades essenciais assumidas pelo Estado). C) Errada — Conceito de Poder Regulatório/Intervenção no Domínio Econômico. D) Errada — Descreve outra faceta da Intervenção/Regulação. E) CORRETA — Di Pietro: a desapropriação em favor de entidades privadas SEM FINS LUCRATIVOS que prestam serviço de utilidade pública é instrumento clássico de Fomento. O Estado não presta o serviço — ele incentiva quem presta.',
+    pegadinha:'A palavra "desapropriação" combinada com "entidades privadas" assusta o candidato. Ele acha que dar bem público a privado é sempre irregular. Mas se for entidade sem fins lucrativos com utilidade pública, é Fomento legítimo — Di Pietro é pacífica nisso.',
+    dica:'Grave: Fomento = incentivo indireto ao Terceiro Setor. Poder de Polícia = restrição. Serviço Público = prestação direta. A FGV copiou as definições exatas — memorize cada uma.'
+  },
+  {
+    id:2, tag:'sentidos',
+    num:'Questão 02', ano:'FGV 2013 | TJ-AM',
+    assunto:'Sentidos da Administração Pública',
+    enunciado:'Com relação ao sentido da expressão Administração Pública, analise as afirmativas a seguir.',
+    itens:['I. Administração Pública, em sentido formal, relaciona-se à pessoa que executa atividades da administração.','II. Administração Pública, em sentido material, relaciona-se à atividade administrativa desempenhada pelo Estado.','III. Administração Pública, em sentido subjetivo, relaciona-se às pessoas jurídicas que executam a Administração Pública em sentido objetivo, às atividades de execução desempenhadas pelo Estado.'],
+    pede:'Assinale:',
+    alts:[
+      {l:'A', t:'se somente a afirmativa I estiver correta.'},
+      {l:'B', t:'se somente a afirmativa III estiver correta.'},
+      {l:'C', t:'se somente as afirmativas I e a III estiverem corretas.'},
+      {l:'D', t:'se somente as afirmativas II e a III estiverem corretas.'},
+      {l:'E', t:'se todas as afirmativas estiverem corretas.'}
+    ],
+    gabarito:'E',
+    comentario:'I) CORRETA — Sentido formal = subjetivo: refere-se à pessoa (sujeito) que executa — órgãos, agentes e pessoas jurídicas. II) CORRETA — Sentido material = objetivo = funcional: é a própria atividade administrativa exercida pelo Estado. III) CORRETA — Reafirma que subjetivo = pessoas jurídicas e atividades de execução. As três afirmativas traduzem perfeitamente a doutrina clássica (Hely e Di Pietro).',
+    pegadinha:'A FGV sabe que o candidato decora "Subjetivo × Objetivo" mas esquece que Formal = Subjetivo e Material = Objetivo. O "jogo da memória" de sinônimos é o padrão de ataque aqui.',
+    dica:'Memorize os trios: [Subjetivo = Formal = Orgânico = QUEM] e [Objetivo = Material = Funcional = O QUÊ]. Com esses trios decorados, essa família de questões não tem mistério.'
+  },
+  {
+    id:3, tag:'sentidos',
+    num:'Questão 03', ano:'VUNESP 2026 | Câmara Mogi das Cruzes',
+    assunto:'Sentido Subjetivo da AP',
+    enunciado:'No campo do Direito Administrativo, costuma-se apontar o conceito de Administração Pública em sentido subjetivo e em sentido objetivo.\n\nEm relação ao sentido subjetivo, é correto afirmar que a Administração Pública',
+    itens:[],
+    alts:[
+      {l:'A', t:'compreende pessoas jurídicas.'},
+      {l:'B', t:'é material.'},
+      {l:'C', t:'é funcional.'},
+      {l:'D', t:'designa a natureza da atividade exercida.'},
+      {l:'E', t:'compreende pessoas físicas.'}
+    ],
+    gabarito:'A',
+    comentario:'A) CORRETA — O sentido subjetivo foca na estrutura orgânica do Estado, composta primordialmente pelas pessoas jurídicas (Adm. Direta e Indireta), seus órgãos e agentes. B) Errada — "Material" é sinônimo de sentido objetivo. C) Errada — "Funcional" também é sinônimo de sentido objetivo. D) Errada — Designar a natureza da atividade (serviço público, fomento, polícia) é função do sentido objetivo. E) Errada — Dizer que o sentido subjetivo compreende "pessoas físicas" ignora a existência das personalidades jurídicas do Estado. O sentido subjetivo é composto principalmente por pessoas jurídicas.',
+    pegadinha:'A Letra E é a mais perigosa: "Subjetivo vem de sujeito, sujeito é pessoa, logo, pessoa física!" — Armadilha! O sentido subjetivo se refere a pessoas jurídicas (Administração Direta, autarquias, etc.) e seus órgãos. Os agentes (pessoas físicas) integram, mas o aparelho estatal é composto essencialmente por pessoas jurídicas.',
+    dica:'Sentido subjetivo = quem executa = a máquina do Estado = pessoas jurídicas + órgãos + agentes. Nunca marque "pessoas físicas" como definição completa do sentido subjetivo.'
+  },
+  {
+    id:4, tag:'sentidos',
+    num:'Questão 04', ano:'OBJETIVA 2025 | Prefeitura Rio Negro-PR',
+    assunto:'Administração Pública Extroversa',
+    enunciado:'Conforme a doutrina, assinalar a alternativa que representa o conceito de Administração Pública Extroversa.',
+    itens:[],
+    alts:[
+      {l:'A', t:'Significa o complexo das vinculações internas envolvendo agentes públicos, órgãos estatais e entidades administrativas.'},
+      {l:'B', t:'É o conjunto de relações jurídicas externas entre o poder público e os administrados.'},
+      {l:'C', t:'É o que corresponde aos organismos internacionais.'},
+      {l:'D', t:'É a maneira com que a administração lida com os estados do exterior.'}
+    ],
+    gabarito:'B',
+    comentario:'A) Errada — Descreve exatamente a Administração Pública INTROVERSA (relações internas). B) CORRETA — Define perfeitamente a Extroversa: relações jurídicas externas entre Estado (Poder Público) e a sociedade (os administrados/cidadãos). C) Errada — Absurdo conceitual. Organismos internacionais (ONU, OEA) pertencem ao Direito Internacional, não à classificação da atividade administrativa interna. D) Errada — Outro absurdo: relação do Brasil com estados estrangeiros é matéria de Relações Internacionais e Direito Internacional Público (Art. 4º CF/88).',
+    pegadinha:'"Extroversa" → candidato pensa em "exterior" e "estrangeiro" pelo senso comum. A banca constrói as letras C e D exatamente para capturar quem raciocinou pelo senso comum em vez de estudar o conceito jurídico.',
+    dica:'Extroversa = olhar do Estado para FORA, em direção ao cidadão brasileiro. Introversa = olhar para dentro, relações internas. Nunca confunda "extroversa" com relações exteriores ou internacionais.'
+  },
+  {
+    id:5, tag:'principios',
+    num:'Questão 05', ano:'FUNDATEC 2025',
+    assunto:'Sentidos da AP + Princípios (Art. 37 CF/88)',
+    enunciado:'Em relação ao conceito de Administração Pública sob os aspectos orgânico, formal e material, analise as seguintes assertivas:',
+    itens:['I. Em sentido orgânico, a Administração Pública é caracterizada pelas pessoas políticas públicas, pelos órgãos do Executivo e pelas pessoas administrativas lato sensu, mas não por órgãos do Legislativo e do Judiciário.','II. Em termos materiais, caracteriza a Administração Pública o poder de polícia, a administração ordenadora, a prestação de serviços públicos, a intervenção, o fomento, e a participação na atividade econômica privada.','III. Quanto ao regime jurídico da Administração (conceito formal), descrito no art. 37, caput, da Constituição da República, o princípio da legalidade determina que a Administração somente poderá executar as leis elaboradas pelo Poder Legislativo.','IV. O princípio da publicidade, entendido como dever de transparência, exterioriza a impessoalidade (na modalidade da imparcialidade).'],
+    pede:'Quais estão corretas?',
+    alts:[
+      {l:'A', t:'Apenas I e II.'},
+      {l:'B', t:'Apenas I e III.'},
+      {l:'C', t:'Apenas II e III.'},
+      {l:'D', t:'Apenas II e IV.'},
+      {l:'E', t:'Apenas III e IV.'}
+    ],
+    gabarito:'D',
+    comentario:'I) INCORRETA — O erro fatal está no final: "mas não por órgãos do Legislativo e do Judiciário." Os 3 Poderes exercem função administrativa (de forma típica ou atípica). Quando o TJ faz concurso ou a Câmara faz licitação, exercem função administrativa. II) CORRETA — Lista completa do sentido material/objetivo: poder de polícia, serviço público, fomento, intervenção. III) INCORRETA — A palavra "somente" mata a alternativa. A AP obedece ao Bloco de Legalidade: CF + leis + MP + Súmulas Vinculantes, não apenas às leis do Legislativo. IV) CORRETA — A Publicidade é a "vitrine" que exterioriza e prova a Impessoalidade. Permite controle social sobre se o ato foi praticado com imparcialidade.',
+    pegadinha:'Dois erros simultâneos: (I) "só o Executivo administra" e (III) "legalidade = apenas leis do Congresso". Ambas usam exclusividade indevida. Em Dir. Administrativo, palavras absolutas como "somente" e "não por órgãos do..." quase sempre estão erradas.',
+    dica:'Guarde: os 3 Poderes administram. O bloco de legalidade é amplo (CF + leis + MP + Súmulas Vinculantes). Publicidade prova a Impessoalidade. Esses três conceitos resolvem esta questão inteira.'
+  },
+  {
+    id:6, tag:'modelos',
+    num:'Questão 06', ano:'FGV 2025 | PGM-RJ',
+    assunto:'Nova Gestão Pública (NPM) — Balanço Crítico',
+    enunciado:'A partir dos anos 1980, emergiu a Nova Gestão Pública (New Public Management – NPM), fundamentada em princípios econômicos neoclássicos. Nesse contexto, avalie se as afirmativas a seguir sobre os modelos de gestão pública estão corretas.\n\nI. A NPM promoveu a transferência de práticas típicas do setor privado para a administração pública, com destaque para a competição, a orientação para resultados e a ênfase na eficiência.\nII. Entre as principais críticas à NPM está a concepção de um Estado reduzido em suas funções sociais, incapaz de responder de forma plena às demandas da coletividade, fenômeno associado ao "Estado Oco".\nIII. O modelo da NPM contribuiu para consolidar ferramentas gerenciais relevantes, como monitoramento e avaliação, mecanismos de controle e foco na qualidade dos serviços públicos.',
+    itens:[],
+    pede:'Está correto o que se afirma em:',
+    alts:[
+      {l:'A', t:'I, II e III.'},
+      {l:'B', t:'II e III, apenas.'},
+      {l:'C', t:'I e II, apenas.'},
+      {l:'D', t:'III, apenas.'},
+      {l:'E', t:'I e III, apenas.'}
+    ],
+    gabarito:'A',
+    comentario:'I) CORRETA — Definição exata da NPM: importou da iniciativa privada a competição administrada, orientação para resultados e busca implacável pela eficiência. II) CORRETA — Traz a principal crítica sociológica ao modelo: o "Estado Oco" (Hollow State), onde o excesso de terceirização esvazia a capacidade do Estado de responder autonomamente às crises. III) CORRETA — O legado positivo inegável da NPM: avaliação de desempenho, transparência (accountability), contratos de gestão e foco na qualidade do serviço entregue. As três são corretas.',
+    pegadinha:'A FGV de alto nível não aceita quem apenas elogia o Gerencialismo. O candidato que não conhecia o "Estado Oco" como crítica legítima eliminava o Item II e errava. A banca quer visão holística: reconhecer avanços E limitações do modelo.',
+    dica:'NPM: lembre dos dois lados. Avanços (eficiência, resultados, ferramentas gerenciais) + Crítica (Estado Oco). Questões de alto nível sempre cobram os dois lados. Não seja um "fã incondicional" de nenhum modelo.'
+  },
+  {
+    id:7, tag:'modelos',
+    num:'Questão 07', ano:'FGV 2025 | PGM-RJ',
+    assunto:'Modelos de Gestão Pública — Embaralhamento Histórico',
+    enunciado:'Com base nos modelos de gestão da administração pública historicamente adotados no Brasil, assinale a afirmativa que apresenta corretamente a caracterização de um desses modelos.',
+    itens:[],
+    alts:[
+      {l:'A', t:'O modelo burocrático caracteriza-se pela flexibilidade administrativa e pela descentralização de decisões, duas estratégias eficazes para enfrentar problemas relacionados à corrupção e ao uso abusivo do poder político.'},
+      {l:'B', t:'O modelo patrimonialista, que remonta aos anos 1930, estando vigente até os anos 1990, tem como marco inicial a criação do DASP, no Estado Novo, e introduziu os princípios da valorização do mérito e da impessoalidade.'},
+      {l:'C', t:'O modelo gerencial propõe a incorporação de práticas do setor privado para aumentar a eficiência dos serviços públicos e, consequentemente, é baseado em competição com foco em resultados.'},
+      {l:'D', t:'A Reforma do Estado nos anos 1990 reforçou o modelo patrimonialista como referência para a administração pública moderna.'},
+      {l:'E', t:'A Nova Gestão Pública, fundamentada na ideia de ordenamento e dominação legitimada pela existência de normas, defende que a eficácia do serviço público deve ser medida por indicadores racionais e internos da administração.'}
+    ],
+    gabarito:'C',
+    comentario:'A) Errada — Burocracia é o oposto: RIGIDEZ e CENTRALIZAÇÃO. Flexibilidade e descentralização são do Gerencialismo. B) Errada — O DASP (1938/Vargas) introduziu o modelo BUROCRÁTICO, não o Patrimonialista. E o Patrimonialismo vigorou antes de 1930, não depois. C) CORRETA — Definição exata do Gerencialismo: importa práticas do setor privado, busca eficiência, competição administrada e foco nos resultados. D) Errada — A Reforma de 1995 implantou o Gerencialismo para SUPERAR o Patrimonialismo (e a burocracia rígida). E) Errada — Descreveu perfeitamente a Burocracia de Max Weber (dominação racional-legal, normas, indicadores internos) mas deu o nome de "Nova Gestão Pública".',
+    pegadinha:'A FGV usa o "Embaralhamento Histórico-Conceitual": pega marcos/características de um modelo e atribui ao outro. A Letra E é a mais sofisticada: descreve a Burocracia Weberiana com precisão, mas a chama de NPM. Quem não sabe a definição da Burocracia clássica cai.',
+    dica:'Burocracia Weber = normas, hierarquia, dominação racional-legal, foco nos processos. Gerencialismo = práticas privadas, resultados, cidadão-cliente. Nunca confunda as definições dos dois modelos.'
+  },
+  {
+    id:8, tag:'modelos',
+    num:'Questão 08', ano:'FGV 2025 | SEPLAN-SE',
+    assunto:'Gestão Moderna de Pessoas no Setor Público',
+    enunciado:'Estudos mostram que a qualidade do serviço público é essencial para o Estado alcançar crescimento econômico e inclusão social.\n\nAssinale a opção que apresenta a abordagem mais alinhada à superação da ótica fiscalista e da visão reducionista do funcionalismo público no Brasil, considerando os princípios de mérito, flexibilidade e responsabilização.',
+    itens:[],
+    alts:[
+      {l:'A', t:'Concentrar os esforços da administração pública na contenção de gastos com pessoal, priorizando o congelamento de salários e a redução de concursos públicos.'},
+      {l:'B', t:'Reforçar o controle hierárquico e ampliar mecanismos de punição aos servidores, como forma de assegurar maior produtividade e cumprimento de metas.'},
+      {l:'C', t:'Tratar o serviço civil como política estratégica de Estado, promovendo o recrutamento por mérito, a gestão flexível por competências e a responsabilização com base em desempenho e resultados.'},
+      {l:'D', t:'Delegar integralmente a gestão de pessoas para cada órgão público, incentivando a autonomia administrativa sem diretrizes nacionais para o serviço civil.'},
+      {l:'E', t:'Adotar exclusivamente critérios de tempo de serviço e estabilidade para decisões de progressão funcional e alocação de servidores.'}
+    ],
+    gabarito:'C',
+    comentario:'A) Errada — Essa É a "ótica fiscalista" que o enunciado pede para ser superada. B) Errada — Reforçar punição hierárquica é retrocesso ao modelo burocrático autoritário. A gestão moderna foca em resultados e incentivos. C) CORRETA — Sintetiza a excelência em Gestão Pública Moderna: servidor como Capital Humano, gerido por competências (flexibilidade), recrutado por mérito e cobrado por resultados (responsabilização). D) Errada — Delegação total sem diretrizes nacionais gera caos e quebra da isonomia. Flexibilidade ≠ ausência de coordenação central. E) Errada — Critério exclusivo de tempo de serviço é a visão burocrática reducionista. A gestão moderna exige avaliação de desempenho.',
+    pegadinha:'A Letra A descreve exatamente o que o enunciado pede para superar — o candidato apressado não relê o enunciado e marca por impulso. A Letra E usa o gatilho "tempo de serviço" para fisgar quem associa estabilidade com excelência.',
+    dica:'Gestão moderna de pessoas: 3 pilares — MÉRITO (não tempo de serviço) + FLEXIBILIDADE (não rigidez burocrática) + RESPONSABILIZAÇÃO (não apenas punição hierárquica). Esses três palavras resolvem qualquer questão desse tema.'
+  },
+  {
+    id:9, tag:'modelos',
+    num:'Questão 09', ano:'FGV 2025 | TCE-RR',
+    assunto:'Reformas Administrativas no Brasil — Linha do Tempo',
+    enunciado:'Ao longo da história, a Administração Pública brasileira passou por diversas fases, tendo adotado os modelos patrimonialista, burocrático e gerencial.\n\nConsiderando o histórico de reformas administrativas ocorridas no Brasil, é correto afirmar que',
+    itens:[],
+    alts:[
+      {l:'A', t:'no Brasil colonial, prevalecia o mesmo modelo burocrático que vigorava nos Estados-nação até a segunda metade do século XIX.'},
+      {l:'B', t:'o Departamento Administrativo do Serviço Público (DASP) foi criado no governo de Juscelino Kubitschek e tinha por objetivos principais modernizar a Administração Pública brasileira e suprimir o modelo patrimonialista de gestão.'},
+      {l:'C', t:'o fato mais marcante nas alterações promovidas pelo Decreto-Lei nº 200/67 foi a centralização das atividades do Estado na Administração Direta.'},
+      {l:'D', t:'a Constituição da República de 1988 ampliou direitos e garantias individuais e sociais, mas, em termos de reforma administrativa, trouxe retrocesso, ante o engessamento e encarecimento do aparelho estatal.'},
+      {l:'E', t:'o principal objetivo do Programa Nacional de Desburocratização era fomentar o crescimento da Administração Indireta, por meio de contratos com empresas privadas.'}
+    ],
+    gabarito:'D',
+    comentario:'A) Errada — No Brasil colonial/imperial predominava o Patrimonialismo absoluto, não a Burocracia. B) Errada — O DASP foi criado em 1938 no Estado Novo, governo GETÚLIO VARGAS, não JK. C) Errada — O DL 200/67 fez o oposto: DESCENTRALIZAÇÃO, inflando a Administração Indireta com centenas de estatais. D) CORRETA — Visão doutrinária exata: CF/88 avançou nos direitos sociais e políticos, mas trouxe retrocesso administrativo ao engessar a máquina com Regime Único, estabilidade rígida e licitação obrigatória. E) Errada — O Programa Nacional de Desburocratização (1979/Figueiredo/Hélio Beltrão) visava simplificar a vida do cidadão, reduzindo burocracia no atendimento — não fomentar a Adm. Indireta.',
+    pegadinha:'A "Armadilha do Texto Sagrado": o candidato tem medo de marcar qualquer crítica à CF/88. A banca explora esse medo. Lembre: a análise é bipartida — avanço democrático/social + retrocesso de gestão administrativa. Ambos são verdadeiros.',
+    dica:'Monte a linha do tempo: 1938-Vargas-DASP-Burocracia → 1967-DL200-Descentralização → 1988-CF-Retrocesso burocrático → 1995-PDRAE-Gerencialismo. Com essa linha memorizada, essas questões se resolvem sozinhas.'
+  },
+  {
+    id:10, tag:'modelos',
+    num:'Questão 10', ano:'FGV 2024 | EBSERH',
+    assunto:'PDRAE e Nova Gestão Pública',
+    enunciado:'Na década de 1990, um importante marco da evolução da Administração Pública foi o Plano Diretor da Reforma do Aparelho do Estado (PDRAE), que buscava modernizar a gestão pública através da implementação de práticas gerenciais, visando maior eficiência e flexibilidade administrativa.\n\nO modelo de Administração Pública proposto por essa reforma é conhecido como',
+    itens:[],
+    alts:[
+      {l:'A', t:'Nova Gestão Pública.'},
+      {l:'B', t:'Burocracia.'},
+      {l:'C', t:'Patrimonialismo.'},
+      {l:'D', t:'Constitucionalismo.'},
+      {l:'E', t:'Estado de bem-estar social.'}
+    ],
+    gabarito:'A',
+    comentario:'A) CORRETA — O PDRAE de 1995 implantou definitivamente a Nova Gestão Pública (NGP), também conhecida internacionalmente como New Public Management (NPM) ou Gerencialismo. São todos sinônimos absolutos. B) Errada — Burocracia surgiu nos anos 1930 com o DASP. O PDRAE nasceu justamente para flexibilizar a rigidez burocrática. C) Errada — Patrimonialismo foi o primeiro modelo (antes de 1930). O PDRAE buscava extirpar seus resquícios. D) Errada — Constitucionalismo é conceito do Direito Constitucional (limitação do poder por Carta Magna), não um modelo de gestão administrativa. E) Errada — O Estado de bem-estar social (Welfare State) entrou em crise fiscal nos anos 1970/80, e a NPM surgiu como resposta a essa crise — ela é o "remédio", não o "modelo anterior".',
+    pegadinha:'"Simbologia de Sinônimos": o candidato que estudou apenas "Gerencialismo" trava quando vê "Nova Gestão Pública" na alternativa — não sabe que são a mesma coisa. A FGV usa os dois termos para confundir quem estudou superficialmente.',
+    dica:'Grave de vez: PDRAE = 1995 = Bresser-Pereira = Gerencialismo = Nova Gestão Pública = New Public Management (NPM). São todos sinônimos absolutos. A FGV usa qualquer um dos cinco na prova.'
+  },
+  {
+    id:11, tag:'modelos',
+    num:'Questão 11', ano:'FGV 2024 | PDRAE/Reforma',
+    assunto:'Publicização — Diretrizes do PDRAE',
+    enunciado:'A reforma administrativa de 1995 teve sua origem na ideia de modernização do Estado, influenciada pelos modelos gerenciais adotados em outros países. Essa reforma visou corrigir ineficiências trazidas pela Constituição Federal de 1988, considerada pelos críticos como "retrocesso burocrático".\n\nCom relação à diretriz dessa reforma administrativa, assinale a afirmativa correta.',
+    itens:[],
+    alts:[
+      {l:'A', t:'Desinstitucionalização, associada à realização de mudanças estruturais sem a necessidade de modificações legais ou constitucionais.'},
+      {l:'B', t:'Hierarquização, definida pelo respeito à autoridade legal, representada pelos cargos.'},
+      {l:'C', t:'Centralização, que compreende concentração de competências decisórias no governo federal.'},
+      {l:'D', t:'Publicização, baseada na transferência das atividades não exclusivas do Estado para organizações do terceiro setor.'},
+      {l:'E', t:'Estatização, fundamentada pela ideia de um governo empreendedor que fomenta a economia.'}
+    ],
+    gabarito:'D',
+    comentario:'A) Errada — A reforma de 1995 exigiu profundas modificações legais e constitucionais, inclusive a EC 19/1998. B) Errada — Hierarquização e respeito cego à autoridade formal são características da Burocracia clássica, que o PDRAE buscava superar. C) Errada — O PDRAE promoveu a DESCENTRALIZAÇÃO político-administrativa. Centralização é o oposto do que a reforma pregava. D) CORRETA — Publicização: transferência de serviços não exclusivos (hospitais, universidades) para o Terceiro Setor (OS), com o Estado mantendo financiamento e controle via Contrato de Gestão. E) Errada — O foco foi a desestatização (reduzir o Estado produtor) e a publicização (transferir para OS). "Estatização" é exatamente o oposto.',
+    pegadinha:'A FGV adora o par Publicização × Privatização. Nesta questão, o candidato confunde Publicização com Estatização ou Privatização. Regra de ouro: Publicização = OS + Terceiro Setor + Contrato de Gestão + serviços sem fins lucrativos. Privatização = venda ao mercado com fins lucrativos.',
+    dica:'Para não errar mais: se o texto fala em "transferência de serviços não exclusivos" + "terceiro setor" + "sem fins lucrativos" + "contrato de gestão" → é PUBLICIZAÇÃO. Simples assim.'
+  }
+];
+
+// ========== QUIZ LOGIC ==========
+let currentQ = 0;
+let selectedAlt = null;
+let answered = false;
+let score = 0;
+let simuladoMode = false;
+let filteredQs = [...questions];
+let currentFilter = 'all';
+
+function filterQuiz(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = tag;
+  filteredQs = tag === 'all' ? [...questions] : questions.filter(q => q.tag === tag);
+  renderQuizList();
+}
+
+function renderQuizList() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = filteredQs.map((q, i) => `
+    <div class="quiz-item" onclick="startQuestion(${q.id - 1})">
+      <div class="quiz-num">${q.id}</div>
+      <div class="quiz-info">
+        <div class="quiz-title">${q.assunto}</div>
+        <div class="quiz-meta">${q.ano}</div>
+      </div>
+    </div>`).join('');
+}
+
+function startSimulado() {
+  filteredQs = [...questions];
+  simuladoMode = true;
+  currentQ = 0;
+  score = 0;
+  startQuestion(0);
+}
+
+function startQuestion(idx) {
+  currentQ = idx;
+  selectedAlt = null;
+  answered = false;
+  simuladoMode = simuladoMode || false;
+  document.getElementById('quizMenu').style.display = 'none';
+  document.getElementById('quizArea').classList.add('active');
+  document.getElementById('finalArea').classList.remove('active');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = q.num + ' — ' + q.ano;
+  document.getElementById('qAssunto').textContent = q.assunto;
+
+  let txt = q.enunciado;
+  if (q.pede) txt += '\n\n' + q.pede;
+  document.getElementById('qEnunciado').innerHTML = txt.replace(/\n/g,'<br>');
+
+  const itensEl = document.getElementById('qItens');
+  if (q.itens && q.itens.length > 0) {
+    itensEl.style.display = 'block';
+    itensEl.innerHTML = q.itens.map(i => `<li>${i}</li>`).join('');
+  } else {
+    itensEl.style.display = 'none';
+  }
+
+  document.getElementById('altList').innerHTML = q.alts.map(a =>
+    `<div class="alt" id="alt${a.l}" onclick="selectAlt('${a.l}')"><span class="alt-letter">${a.l}</span>${a.t}</div>`
+  ).join('');
+
+  document.getElementById('btnConfirm').style.display = 'inline-flex';
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnFinish').style.display = 'none';
+  const fb = document.getElementById('qFeedback');
+  fb.className = 'q-feedback';
+
+  if (simuladoMode) {
+    const total = questions.length;
+    document.getElementById('quizProgress').textContent = `Questão ${currentQ + 1} de ${total}`;
+  } else {
+    document.getElementById('quizProgress').textContent = '';
+  }
+}
+
+function selectAlt(letter) {
+  if (answered) return;
+  selectedAlt = letter;
+  document.querySelectorAll('.alt').forEach(a => a.classList.remove('selected'));
+  const el = document.getElementById('alt' + letter);
+  if (el) el.classList.add('selected');
+}
+
+function confirmAnswer() {
+  if (!selectedAlt) { alert('Selecione uma alternativa!'); return; }
+  answered = true;
+  const q = questions[currentQ];
+  const correct = q.gabarito;
+  const win = selectedAlt === correct;
+  if (win) score++;
+
+  q.alts.forEach(a => {
+    const el = document.getElementById('alt' + a.l);
+    if (!el) return;
+    el.style.pointerEvents = 'none';
+    if (a.l === correct) el.classList.add('correct');
+    else if (a.l === selectedAlt && !win) el.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('qFeedback');
+  fb.className = 'q-feedback show ' + (win ? 'win' : 'lose');
+  document.getElementById('feedbackTitle').textContent = win
+    ? '✅ Excelente! Você identificou o padrão da FGV.'
+    : '⚠️ Quase! Veja onde a FGV tentou te derrubar.';
+  document.getElementById('fbGabarito').textContent = 'Alternativa ' + correct + ' — ' + q.alts.find(a => a.l === correct).t;
+  document.getElementById('fbComentario').innerHTML = q.comentario.replace(/\n/g,'<br>');
+  document.getElementById('fbPegadinha').textContent = q.pegadinha;
+  document.getElementById('fbDica').textContent = q.dica;
+
+  document.getElementById('btnConfirm').style.display = 'none';
+  const isLast = simuladoMode && currentQ === questions.length - 1;
+  if (simuladoMode && !isLast) {
+    document.getElementById('btnNext').style.display = 'inline-flex';
+  } else if (isLast) {
+    document.getElementById('btnFinish').style.display = 'inline-flex';
+  } else {
+    document.getElementById('btnNext').style.display = 'inline-flex';
+  }
+}
+
+function nextQuestion() {
+  if (simuladoMode) {
+    if (currentQ < questions.length - 1) {
+      currentQ++;
+      selectedAlt = null;
+      answered = false;
+      renderQuestion();
+    } else {
+      showFinal();
+    }
+  } else {
+    backToList();
+  }
+}
+
+function showFinal() {
+  document.getElementById('quizArea').classList.remove('active');
+  document.getElementById('finalArea').classList.add('active');
+  const pct = Math.round((score / questions.length) * 100);
+  document.getElementById('finalScore').textContent = score + '/' + questions.length;
+  document.getElementById('finalLabel').textContent = pct + '% de acertos';
+  let msg = '';
+  if (pct >= 90) msg = '🏆 Desempenho de Tropa de Elite! Você está pronto para a FGV.';
+  else if (pct >= 70) msg = '💪 Ótimo resultado! Revise os pontos errados e você gabarita.';
+  else if (pct >= 50) msg = '📚 Bom início! Volte aos módulos teóricos e reforce os pontos fracos.';
+  else msg = '🔄 Revise a teoria completa e tente novamente. Você consegue!';
+  document.getElementById('finalMsg').innerHTML = `<p style="color:var(--text2);">${msg}</p>`;
+}
+
+function restartQuiz() {
+  simuladoMode = true;
+  currentQ = 0;
+  score = 0;
+  startQuestion(0);
+}
+
+function backToList() {
+  simuladoMode = false;
+  document.getElementById('quizMenu').style.display = 'block';
+  document.getElementById('quizArea').classList.remove('active');
+  document.getElementById('finalArea').classList.remove('active');
+}
+
+// INIT
+renderQuizList();
+showSection('home', document.querySelector('.nav-links a'));
+</script>
+</body>
+</html>
